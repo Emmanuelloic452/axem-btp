@@ -1,0 +1,1590 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AXEM IA × BTP — Démonstration interactive pour dirigeants</title>
+<meta name="description" content="Simulateur de rentabilité BTP, sécurité des données, cadre d'utilisation employés, démo d'agent IA et diagnostic express : découvrez comment AXEM IA rend l'IA simple, rentable et actionnable.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232349FF'/%3E%3Ctext x='16' y='24' font-size='22' font-weight='900' text-anchor='middle' fill='%23FAF6EA' font-family='Georgia,serif'%3Ea%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="AXEM IA — Démo BTP">
+<meta property="og:title" content="AXEM IA × BTP — Rendre l'IA rentable, sûre et encadrée dès lundi">
+<meta property="og:description" content="Testez en 60 secondes le ROI prudent, la sécurité des dossiers BTP, la matrice Vert/Orange/Rouge et un agent IA en direct. 100 % local, aucune donnée envoyée.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2349FF">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,wght@0,9..144,0..100,700..900;1,9..144,0..100,700..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "AXEM IA × BTP — Démonstration interactive pour dirigeants",
+  "inLanguage": "fr-FR",
+  "description": "Prototype interactif présentant comment un dirigeant BTP peut aborder la rentabilité, la sécurité des données, le cadre d'usage et l'automatisation avec AXEM IA.",
+  "about": {
+    "@type": "Organization",
+    "name": "AXEM IA",
+    "url": "https://axem-ia.fr/",
+    "email": "contact@axem-ia.fr",
+    "slogan": "Rendre l'IA simple, rentable et actionnable."
+  }
+}
+</script>
+<style>
+:root{
+  --blue:#2349FF;
+  --blue-dark:#1737D6;
+  --pale:#C8D4FF;
+  --pale-soft:#E2E8FF;
+  --cream:#FAF6EA;
+  --cream2:#F0EADF;
+  --ink:#0B0D12;
+  --ink2:#141822;
+  --line:rgba(11,13,18,.16);
+  --green:#0E8A5F;
+  --green-bg:#E4F5EE;
+  --amber:#C76D00;
+  --amber-bg:#FEF2DF;
+  --red:#C62828;
+  --red-bg:#FDE9E9;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:17px;line-height:1.5;overflow-x:hidden}
+img,svg{display:block}
+button,input,select{font-family:inherit}
+a{color:inherit}
+.sk{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.sk:focus{position:fixed;left:16px;top:16px;width:auto;height:auto;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--cream);z-index:999;font-weight:700}
+.wrap{width:min(1220px,100% - 40px);margin:0 auto}
+.display{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;letter-spacing:-.04em;line-height:.98}
+.display em,.it{font-style:italic;font-weight:700}
+h2.display{font-size:clamp(34px,5vw,68px)}
+h3.display{font-size:clamp(24px,2.8vw,38px);letter-spacing:-.03em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.02em;padding:8px 15px;border-radius:999px;background:rgba(11,13,18,.07);color:var(--ink)}
+.on-blue .eyebrow,.on-ink .eyebrow{background:rgba(250,246,234,.14);color:var(--cream)}
+.t3{display:inline-flex;gap:4px;align-items:center}
+.t3 i{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
+.on-blue .t3 i,.on-ink .t3 i{background:var(--cream)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px;border-radius:999px;background:var(--ink);color:var(--cream);transition:transform .35s var(--ease),background .25s,color .25s,box-shadow .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:var(--blue);color:var(--cream)}
+.btn.cr{background:var(--cream);color:var(--ink)}
+.btn.cr:hover{background:var(--ink);color:var(--cream)}
+.btn.bl{background:var(--blue);color:var(--cream)}
+.btn.bl:hover{background:var(--blue-dark)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px rgba(250,246,234,.6)}
+.btn.ghost:hover{background:rgba(250,246,234,.14);color:var(--cream)}
+.btn.ghost-dk{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost-dk:hover{background:var(--ink);color:var(--cream)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #FFBF00;outline-offset:3px}
+
+/* HEADER */
+.hd{position:fixed;top:0;left:0;right:0;z-index:80;height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.2vw,44px);transition:background .3s,color .3s,box-shadow .3s}
+.hd.theme-blue{background:rgba(35,73,255,.92);color:var(--cream);backdrop-filter:blur(12px)}
+.hd.theme-cream{background:rgba(250,246,234,.94);color:var(--ink);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(11,13,18,.1)}
+.hd.theme-ink{background:rgba(11,13,18,.92);color:var(--cream);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(250,246,234,.1)}
+.lg{text-decoration:none;font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 72;font-weight:900;font-size:28px;letter-spacing:-.045em;display:inline-flex;align-items:flex-start;line-height:1}
+.lg sup{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.02em;margin:3px 0 0 3px}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a:not(.btn){text-decoration:none;font-weight:600;font-size:15px;opacity:.92;transition:opacity .2s}
+.nav a:not(.btn):hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.nav .btn{padding:10px 18px;font-size:14.5px}
+.hd.theme-blue .nav .btn,.hd.theme-ink .nav .btn{background:var(--cream);color:var(--ink)}
+.hd.theme-blue .nav .btn:hover,.hd.theme-ink .nav .btn:hover{background:var(--pale);color:var(--ink)}
+.burger{display:none;background:none;border:0;width:42px;height:42px;border-radius:12px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;color:inherit}
+.burger i{display:block;width:22px;height:2.5px;background:currentColor;border-radius:2px;transition:transform .3s var(--ease),opacity .2s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:960px){
+  .burger{display:flex}
+  .nav{position:fixed;inset:74px 16px auto 16px;background:var(--ink);color:var(--cream);border-radius:24px;padding:22px;flex-direction:column;align-items:stretch;gap:6px;box-shadow:0 24px 60px rgba(0,0,0,.38);transform:translateY(-14px);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .25s}
+  .nav.open{transform:translateY(0);opacity:1;pointer-events:auto}
+  .nav a:not(.btn){padding:12px 10px;border-bottom:1px solid rgba(250,246,234,.12);font-size:17px}
+  .nav .btn{margin-top:10px;padding:14px;background:var(--cream)!important;color:var(--ink)!important}
+}
+
+/* HERO */
+.hero{background:var(--blue);color:var(--cream);min-height:100svh;padding:clamp(108px,14vh,138px) 0 clamp(44px,6vh,68px);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(250,246,234,.11) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;opacity:.6}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.18fr .82fr;gap:clamp(28px,5vw,68px);align-items:center}
+.hero h1{margin-top:20px;font-size:clamp(42px,6.4vw,88px);line-height:.95;max-width:12ch}
+.hero h1 em{color:var(--pale)}
+.hero .lead{margin-top:22px;font-size:clamp(18px,1.5vw,21px);line-height:1.45;max-width:44ch;opacity:.95}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hband{margin-top:28px;display:inline-flex;flex-wrap:wrap;align-items:stretch;background:rgba(11,13,18,.24);border-radius:22px;padding:14px 8px;backdrop-filter:blur(6px)}
+.hband>div{padding:0 clamp(14px,2vw,24px);display:flex;flex-direction:column;justify-content:center;gap:3px}
+.hband>div+div{border-left:1px solid rgba(250,246,234,.25)}
+.hband b{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 72;font-weight:900;font-size:clamp(22px,2.2vw,30px);line-height:1;white-space:nowrap}
+.hband span{font-size:13px;font-weight:600;opacity:.88;line-height:1.25}
+
+/* DIAL */
+.dial-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.dial-stage{position:relative;width:min(380px,82vw);aspect-ratio:1}
+.dial-needle{position:absolute;left:50%;top:-18px;width:30px;height:36px;transform:translateX(-50%);background:var(--cream);clip-path:polygon(50% 100%,8% 28%,8% 0,92% 0,92% 28%);z-index:5;filter:drop-shadow(0 6px 10px rgba(11,13,18,.25))}
+.dial-needle::after{content:'';position:absolute;left:50%;top:6px;width:10px;height:10px;border-radius:50%;background:var(--blue);transform:translateX(-50%)}
+.dial-ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 36px 80px rgba(11,13,18,.28);cursor:pointer;transition:transform .7s var(--ease)}
+.dial-ring svg{width:100%;height:100%;overflow:visible}
+.dial-ring text{font-family:var(--serif);font-weight:900;font-size:23px;fill:rgba(250,246,234,.45);letter-spacing:.01em;transition:fill .35s}
+.dial-ring text.on{fill:#FAF6EA}
+.dial-center{position:absolute;inset:20%;border-radius:50%;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;box-shadow:inset 0 0 0 6px var(--blue),0 10px 30px rgba(11,13,18,.18);z-index:3}
+.dial-icon{width:54px;height:54px;border-radius:16px;background:var(--pale-soft);color:var(--blue);display:grid;place-items:center;margin-bottom:10px}
+.dial-center strong{font-family:var(--serif);font-size:21px;line-height:1.1;letter-spacing:-.02em}
+.dial-center p{font-size:13.5px;opacity:.78;margin-top:6px;max-width:19ch;line-height:1.3}
+.dial-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:410px}
+.dial-pill{border:0;cursor:pointer;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(11,13,18,.22);color:var(--cream);transition:background .25s,color .25s,transform .25s}
+.dial-pill:hover{background:rgba(250,246,234,.22)}
+.dial-pill.on{background:var(--cream);color:var(--ink);transform:translateY(-1px)}
+.dial-jump{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;text-decoration:none;background:var(--ink);color:var(--cream);padding:11px 18px;border-radius:999px;transition:background .25s,transform .25s}
+.dial-jump:hover{background:var(--cream);color:var(--ink);transform:translateY(-1px)}
+
+/* MARQUEE */
+.hmq-wrap{position:relative;z-index:2;margin-top:clamp(28px,4vh,42px)}
+.hmq{width:100%;overflow:hidden;background:rgba(11,13,18,.22);border-radius:999px;padding:12px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{display:flex;width:max-content;animation:mq 36s linear infinite}
+.hmq:hover .mq{animation-play-state:paused}
+.mq>div{display:flex;gap:38px;padding-right:38px;align-items:center}
+.mq span{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15.5px;white-space:nowrap;color:var(--cream)}
+.mq i{width:24px;height:24px;border-radius:7px;background:rgba(250,246,234,.18);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+@media(max-width:960px){
+  .hero{min-height:0;padding-top:102px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .hero h1{max-width:none}
+  .hband{width:100%;justify-content:space-between}
+  .hband>div{padding:0 12px;flex:1}
+  .dial-stage{width:min(300px,80vw)}
+  .dial-ring text{font-size:22px}
+  .dial-center{padding:12px}
+  .dial-icon{width:42px;height:42px;margin-bottom:6px}
+  .dial-center strong{font-size:18px}
+  .dial-center p{font-size:12px}
+}
+
+/* SECTION BASE */
+.sec{padding:clamp(60px,8vw,108px) 0;scroll-margin-top:68px}
+.sec-cream{background:var(--cream);color:var(--ink)}
+.sec-cream2{background:var(--cream2);color:var(--ink)}
+.sec-ink{background:var(--ink);color:var(--cream)}
+.sec-blue{background:var(--blue);color:var(--cream)}
+.sec-head{display:flex;flex-direction:column;gap:16px;max-width:740px;margin-bottom:clamp(32px,4.5vw,52px)}
+.sec-head p{font-size:clamp(17.5px,1.4vw,20px);opacity:.86;max-width:56ch}
+
+/* PROOFS ROWS */
+.rows{list-style:none}
+.rows li{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:10px 40px;padding:22px 0;border-top:2px solid var(--ink);transition:padding .45s var(--ease)}
+.rows li:last-child{border-bottom:2px solid var(--ink)}
+.rows b{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;font-size:clamp(46px,8vw,112px);line-height:.92;letter-spacing:-.05em;color:var(--blue);white-space:nowrap}
+.rows span{font-size:clamp(17px,1.45vw,21px);font-weight:600;justify-self:end;text-align:right;max-width:34ch;padding-bottom:.25em;line-height:1.35}
+.rows small{display:block;font-weight:500;font-size:14px;opacity:.7;margin-top:4px}
+@media(hover:hover){.rows li:hover{padding-left:18px}}
+@media(max-width:760px){
+  .rows li{grid-template-columns:1fr;gap:8px}
+  .rows span{justify-self:start;text-align:left;max-width:none;padding-bottom:0}
+}
+
+/* QUALIOPI BOX */
+.qz-box{margin-top:clamp(36px,5vw,56px);background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(24px,3.5vw,38px);display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:clamp(20px,4vw,48px);align-items:center}
+.qz-badge{background:var(--cream);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;border:1.5px solid rgba(35,73,255,.16)}
+.qz-badge .mark{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;font-size:24px;color:var(--blue)}
+.qz-badge .mark svg{width:34px;height:34px;flex:none}
+.qz-badge p{font-size:13.5px;line-height:1.4;opacity:.85}
+.qz-box h3{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);line-height:1.15;margin-bottom:12px}
+.qz-box ul{list-style:none;display:grid;gap:8px}
+.qz-box li{position:relative;padding-left:26px;font-size:16px}
+.qz-box li::before{content:'✓';position:absolute;left:0;top:0;color:var(--blue);font-weight:900}
+@media(max-width:820px){.qz-box{grid-template-columns:1fr}}
+
+/* ROI SIMULATOR */
+.roi-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,4vw,44px);align-items:start}
+.roi-controls{background:#fff;border-radius:28px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);display:flex;flex-direction:column;gap:22px}
+.preset-label{font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.65;margin-bottom:10px;display:block}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;cursor:pointer;font-size:14px;font-weight:700;padding:10px 14px;border-radius:14px;background:var(--cream2);color:var(--ink);transition:background .2s,color .2s}
+.chip:hover{background:var(--pale-soft)}
+.chip.on{background:var(--blue);color:var(--cream)}
+.slider-row{display:flex;flex-direction:column;gap:8px}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.slider-top label{font-weight:700;font-size:15.5px}
+.slider-val{font-family:var(--serif);font-weight:900;font-size:21px;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:var(--cream2);outline:none;cursor:pointer}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 3px 10px rgba(35,73,255,.4);cursor:grab;transition:transform .15s}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.1)}
+input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 3px 10px rgba(35,73,255,.4);cursor:grab}
+.slider-hint{font-size:13px;opacity:.7}
+.roi-out{background:var(--ink);color:var(--cream);border-radius:28px;padding:clamp(24px,3.2vw,36px);display:flex;flex-direction:column;gap:22px;box-shadow:0 28px 60px rgba(11,13,18,.18)}
+.roi-hero-kpi{padding-bottom:6px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.roi-hero-kpi .lbl{font-size:14px;font-weight:600;color:var(--pale);display:block;margin-bottom:4px}
+.roi-hero-kpi b{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;font-size:clamp(38px,4.8vw,60px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.roi-badge{padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;background:rgba(14,138,95,.22);color:#7BF0C4;white-space:nowrap}
+.roi-badge.warn{background:rgba(217,119,6,.24);color:#FFD08A}
+/* Les resultats reprennent le traitement des chiffres de axem-ia.fr : nombre en
+   Fraunces a gauche, libelle aligne a droite, filets de 2 px. Le filet se
+   redessine a chaque fois que la valeur change — leur geste, porte sur des
+   chiffres vivants. */
+.kpi-rows{list-style:none;margin:0;padding:0}
+.kpi-rows li{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:6px 28px;padding:19px 0 16px;transition:padding .6s var(--ease)}
+.kpi-rows li:last-child{border-bottom:2px solid rgba(250,246,234,.2)}
+.kpi-rows .trait{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(250,246,234,.2);overflow:hidden}
+.kpi-rows .trait::after{content:'';position:absolute;inset:0;background:var(--blue);transform:scaleX(0);transform-origin:left center;transition:transform .8s var(--ease)}
+.kpi-rows li.trace .trait::after{transform:scaleX(1)}
+.kpi-rows b{font-family:var(--serif);font-variation-settings:"SOFT" 100,"opsz" 144;font-weight:900;font-size:clamp(33px,4.3vw,58px);line-height:.92;letter-spacing:-.045em;color:var(--cream);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi-rows span{justify-self:end;text-align:right;font-size:15px;font-weight:600;opacity:.84;max-width:21ch;line-height:1.3;padding-bottom:.5em}
+.kpi-rows small{display:block;font-size:12.5px;font-weight:500;opacity:.7;margin-top:3px}
+@media(hover:hover){.kpi-rows li:hover{padding-left:16px}}
+@media(max-width:700px){.kpi-rows li{grid-template-columns:1fr;gap:2px;padding:15px 0 13px}.kpi-rows span{justify-self:start;text-align:left;padding-bottom:0;max-width:none}}
+@media(prefers-reduced-motion:reduce){.kpi-rows .trait::after{transition:none}}
+.chart-card{background:#121620;border:1px solid rgba(250,246,234,.12);border-radius:20px;padding:16px 16px 12px}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap}
+.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart-svg{width:100%;height:auto;display:block}
+.roi-note{font-size:13px;line-height:1.45;opacity:.75}
+.roi-note strong{color:var(--cream);opacity:1}
+@media(max-width:960px){.roi-grid{grid-template-columns:1fr}}
+
+/* SECURITY SWITCH */
+.sec-switch-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-bottom:32px}
+.seg-toggle{display:inline-flex;background:rgba(250,246,234,.09);padding:5px;border-radius:999px;border:1px solid rgba(250,246,234,.16)}
+.seg-btn{border:0;cursor:pointer;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:700;background:transparent;color:rgba(250,246,234,.75);transition:background .3s var(--ease),color .3s}
+.seg-btn.on.bad{background:#C62828;color:#fff}
+.seg-btn.on.good{background:var(--blue);color:#fff}
+.status-chip{font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px}
+.status-chip.bad{background:rgba(198,40,40,.22);color:#FFB3B3}
+.status-chip.good{background:rgba(14,138,95,.22);color:#7BF0C4}
+.sec-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.sec-node{background:var(--ink2);border:1.5px solid rgba(250,246,234,.16);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .4s var(--ease),border-color .35s,background .35s;min-height:220px}
+.sec-node.bad{border-color:rgba(255,107,107,.45);background:linear-gradient(180deg,rgba(198,40,40,.14),#141822 70%)}
+.sec-node.good{border-color:rgba(123,240,196,.42);background:linear-gradient(180deg,rgba(35,73,255,.22),#141822 75%)}
+.sec-node .step-top{display:flex;justify-content:space-between;align-items:center}
+.sec-node .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.sec-node.bad .ic{background:rgba(198,40,40,.25);color:#FF9A9A}
+.sec-node.good .ic{background:var(--blue);color:var(--cream)}
+.sec-node .num{font-family:var(--serif);font-weight:900;font-size:18px;opacity:.55}
+.sec-node h3{font-size:19px;font-weight:700;line-height:1.2}
+.sec-node p{font-size:14.5px;opacity:.84;line-height:1.45}
+.sec-node .pill-st{margin-top:auto;display:inline-flex;align-self:flex-start;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px}
+.sec-node.bad .pill-st{background:rgba(198,40,40,.26);color:#FFBDBD}
+.sec-node.good .pill-st{background:rgba(14,138,95,.26);color:#8AF4CD}
+.commit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.commit{background:rgba(250,246,234,.05);border:1px solid rgba(250,246,234,.12);border-radius:20px;padding:18px 20px}
+.commit b{display:block;font-size:16px;margin-bottom:6px;color:var(--pale)}
+.commit p{font-size:14px;opacity:.8;line-height:1.45}
+.honesty-strip{margin-top:22px;border-radius:18px;padding:16px 20px;background:rgba(250,246,234,.06);border-left:4px solid var(--pale);font-size:14.5px;line-height:1.5;opacity:.92}
+@media(max-width:960px){.sec-flow,.commit-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.sec-flow,.commit-grid{grid-template-columns:1fr}.seg-btn{padding:10px 14px;font-size:14px}}
+
+/* MATRIX CARD (PALE BLUE) */
+.pale-shell{background:var(--pale);color:var(--ink);border-radius:42px;padding:clamp(28px,4.5vw,60px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.tab{border:0;cursor:pointer;font-size:14.5px;font-weight:700;padding:11px 18px;border-radius:999px;background:rgba(11,13,18,.08);color:var(--ink);transition:background .2s,color .2s,transform .2s}
+.tab:hover{background:rgba(11,13,18,.15)}
+.tab.on{background:var(--ink);color:var(--cream);transform:translateY(-1px)}
+.rag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rag-card{background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 30px rgba(11,13,18,.06)}
+.rag-head{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:8px 13px;border-radius:999px;width:max-content}
+.rag-card.g .rag-head{background:var(--green-bg);color:var(--green)}
+.rag-card.o .rag-head{background:var(--amber-bg);color:var(--amber)}
+.rag-card.r .rag-head{background:var(--red-bg);color:var(--red)}
+.rag-dot{width:10px;height:10px;border-radius:50%;background:currentColor}
+.rag-card h3{font-size:19px;line-height:1.2}
+.rag-card ul{list-style:none;display:grid;gap:10px;font-size:15px}
+.rag-card li{padding-left:18px;position:relative;line-height:1.4}
+.rag-card li::before{content:'';width:6px;height:6px;border-radius:50%;position:absolute;left:0;top:8px}
+.rag-card.g li::before{background:var(--green)}
+.rag-card.o li::before{background:var(--amber)}
+.rag-card.r li::before{background:var(--red)}
+.cadre-foot{margin-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;padding-top:20px;border-top:1.5px solid rgba(11,13,18,.15)}
+.cadre-foot p{font-size:14.5px;max-width:60ch;opacity:.88}
+@media(max-width:900px){.rag-grid{grid-template-columns:1fr}.pale-shell{border-radius:28px}}
+
+/* AGENT DEMO */
+.agent-controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}
+.scn-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.scn-tab{border:0;cursor:pointer;font-size:14.5px;font-weight:700;padding:11px 18px;border-radius:999px;background:rgba(11,13,18,.22);color:var(--cream);transition:background .2s,color .2s}
+.scn-tab.on{background:var(--cream);color:var(--ink)}
+.agent-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch}
+.agent-steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.a-step{background:rgba(11,13,18,.24);border:1.5px solid rgba(250,246,234,.2);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:background .4s var(--ease),color .4s,transform .4s var(--ease),border-color .4s}
+.a-step.active{background:var(--cream);color:var(--ink);border-color:var(--cream);transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,13,18,.24)}
+.a-step.done{background:var(--ink);color:var(--cream);border-color:rgba(123,240,196,.55)}
+.a-step .st-num{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.7;display:flex;justify-content:space-between;align-items:center}
+.a-step.done .st-num b{color:#7BF0C4}
+.a-step h3{font-size:18px;line-height:1.2}
+.a-step p{font-size:14px;opacity:.85;line-height:1.4}
+.agent-preview{background:var(--cream);color:var(--ink);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 60px rgba(11,13,18,.24)}
+.pv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1.5px solid var(--line);padding-bottom:12px}
+.pv-head strong{font-size:15px}
+.pv-tag{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--pale-soft);color:var(--blue)}
+.pv-body{font-size:14.5px;line-height:1.55;flex:1;display:flex;flex-direction:column;gap:10px}
+.pv-row{background:var(--cream2);border-radius:14px;padding:11px 14px}
+.pv-row small{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin-bottom:3px}
+.pv-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:10px;border-top:1.5px solid var(--line)}
+.pv-validated{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--green)}
+@media(max-width:960px){.agent-layout{grid-template-columns:1fr}.agent-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.agent-steps{grid-template-columns:1fr}}
+
+/* DIAGNOSTIC QUIZ */
+.quiz-shell{background:#fff;border:1px solid var(--line);border-radius:30px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,48px);align-items:start}
+.q-prog{height:8px;background:var(--cream2);border-radius:999px;overflow:hidden;margin-bottom:18px}
+.q-prog i{display:block;height:100%;background:var(--blue);border-radius:999px;transition:width .4s var(--ease)}
+.q-step-lbl{font-size:13.5px;font-weight:700;color:var(--blue);margin-bottom:8px;display:block}
+.q-title{font-family:var(--serif);font-size:clamp(23px,2.5vw,32px);line-height:1.15;letter-spacing:-.02em;margin-bottom:20px}
+.q-opts{display:grid;gap:10px}
+.q-opt{text-align:left;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);border-radius:16px;padding:14px 18px;font-size:15.5px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:border-color .2s,background .2s,transform .2s}
+.q-opt:hover{border-color:var(--blue);background:var(--pale-soft);transform:translateX(3px)}
+.q-opt.selected{border-color:var(--blue);background:var(--blue);color:var(--cream)}
+.q-nav{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.q-side{background:var(--cream2);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.score-ring{display:flex;align-items:center;gap:16px}
+.score-big{font-family:var(--serif);font-weight:900;font-size:52px;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.pillar-bars{display:grid;gap:12px}
+.pb span{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:5px}
+.pb .bar{height:8px;background:rgba(11,13,18,.1);border-radius:999px;overflow:hidden}
+.pb .bar i{display:block;height:100%;border-radius:999px;background:var(--blue);transition:width .5s var(--ease)}
+.q-reco{background:#fff;border-radius:18px;padding:16px;border-left:4px solid var(--blue);font-size:14.5px;line-height:1.5}
+.q-reco b{display:block;margin-bottom:4px;font-size:15.5px}
+@media(max-width:900px){.quiz-shell{grid-template-columns:1fr}}
+
+/* METHOD (STICKY) */
+.meth-in{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,84px);align-items:start}
+.meth-sticky{position:sticky;top:98px}
+.meth-illu{margin-top:24px;background:var(--blue);border-radius:26px;padding:22px;color:var(--cream)}
+.meth-illu svg{width:100%;height:auto}
+.step-row{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;padding:28px 0;border-top:2px solid var(--ink);transition:padding .4s var(--ease)}
+.step-row:last-child{border-bottom:2px solid var(--ink)}
+.step-row b{font-family:var(--serif);font-weight:900;font-size:clamp(42px,5vw,70px);line-height:.95;color:var(--blue);grid-row:span 2;min-width:1ch}
+.step-row h3{font-size:clamp(22px,2.2vw,30px);font-weight:700}
+.step-row p{font-size:16.5px;opacity:.84;max-width:46ch}
+@media(hover:hover){.step-row:hover{padding-left:14px}}
+@media(max-width:860px){.meth-in{grid-template-columns:1fr}.meth-sticky{position:static}}
+
+/* COULISSES */
+.log-list{display:grid;gap:14px}
+.log-item{background:var(--ink2);border:1.5px solid rgba(250,246,234,.14);border-radius:22px;overflow:hidden}
+.log-item summary{list-style:none;cursor:pointer;padding:20px 24px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;font-weight:700;font-size:18px}
+.log-item summary::-webkit-details-marker{display:none}
+.log-num{font-family:var(--serif);font-weight:900;font-size:24px;color:var(--pale);min-width:34px}
+.log-item summary::after{content:'+';font-size:28px;font-weight:400;color:var(--pale);transition:transform .3s var(--ease)}
+.log-item[open] summary::after{transform:rotate(45deg)}
+.log-grid{padding:0 24px 22px 74px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.log-cell{background:rgba(250,246,234,.05);border:1px solid rgba(250,246,234,.1);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.45}
+.log-cell code{background:rgba(250,246,234,.14);padding:1px 6px;border-radius:6px;font-size:13px}
+.log-cell small{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--pale);margin-bottom:4px}
+.log-cell.fail{border-color:rgba(255,154,154,.35);background:rgba(198,40,40,.12)}
+.log-cell.fail small{color:#FFBDBD}
+.log-cell.fix{border-color:rgba(123,240,196,.35);background:rgba(14,138,95,.12)}
+.log-cell.fix small{color:#8AF4CD}
+@media(max-width:760px){.log-grid{grid-template-columns:1fr;padding:0 18px 20px}}
+
+/* FAQ */
+.faq-in{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(28px,5vw,76px);align-items:start}
+.faq-list details{border-top:2px solid var(--ink);padding:20px 0}
+.faq-list details:last-child{border-bottom:2px solid var(--ink)}
+.faq-list summary{list-style:none;cursor:pointer;font-weight:700;font-size:clamp(18px,1.8vw,23px);display:flex;justify-content:space-between;align-items:center;gap:16px;line-height:1.25}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:'+';font-size:32px;font-weight:400;color:var(--blue);transition:transform .35s var(--ease);flex:none}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list details p{margin-top:12px;font-size:16.5px;max-width:56ch;opacity:.88;line-height:1.55}
+@media(max-width:860px){.faq-in{grid-template-columns:1fr}}
+
+.step-cta{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.step-cta span{font-size:15px;opacity:.72;max-width:30ch;line-height:1.35}
+/* .btn impose white-space:nowrap : sur petit ecran le libelle depassait la fenetre */
+.step-cta .btn{max-width:100%;white-space:normal;text-align:center}
+@media(max-width:560px){.step-cta .btn{width:100%}}
+
+.log-cell code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:rgba(250,246,234,.12);padding:2px 6px;border-radius:5px}
+
+/* FOOTER */
+.ft{background:var(--ink);color:var(--cream);padding:clamp(48px,6vw,76px) 0 36px}
+.ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;padding-bottom:32px;border-bottom:1px solid rgba(250,246,234,.18)}
+.ft-brand .lg{font-size:clamp(42px,6vw,72px);color:var(--cream)}
+.ft-brand p{font-size:18px;opacity:.82;margin-top:8px}
+.ft-links{display:flex;flex-wrap:wrap;gap:12px}
+.ft-bot{margin-top:24px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13.5px;opacity:.7;line-height:1.5}
+
+/* MODAL CHARTE 1 PAGE */
+.modal-bg{position:fixed;inset:0;background:rgba(11,13,18,.68);backdrop-filter:blur(6px);z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;color:var(--ink);width:min(760px,100%);max-height:90vh;overflow-y:auto;border-radius:28px;padding:clamp(22px,3.5vw,38px);box-shadow:0 36px 90px rgba(0,0,0,.4)}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:16px;border-bottom:2px solid var(--ink);margin-bottom:20px}
+.modal-close{border:0;background:var(--cream2);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;flex:none;font-weight:700}
+.memo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.memo-col{border-radius:16px;padding:14px;font-size:13.5px;line-height:1.45}
+.memo-col.g{background:var(--green-bg);border:1.5px solid rgba(14,138,95,.25)}
+.memo-col.o{background:var(--amber-bg);border:1.5px solid rgba(199,109,0,.25)}
+.memo-col.r{background:var(--red-bg);border:1.5px solid rgba(198,40,40,.25)}
+.memo-col strong{display:block;margin-bottom:6px;font-size:14px}
+@media(max-width:680px){.memo-grid{grid-template-columns:1fr}}
+
+/* TOAST */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:999px;font-size:14.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease);z-index:150;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mq{animation:none}
+  *{transition-duration:.01ms!important}
+}
+@media print{
+  .hd,.hero,.ft,.modal-close,.modal-actions{display:none!important}
+  .modal-bg.open{position:static;background:#fff;padding:0}
+  .modal{box-shadow:none;max-height:none;width:100%}
+}
+</style>
+</head>
+<body>
+<a class="sk" href="#main">Aller au contenu principal</a>
+
+<header class="hd theme-blue" id="siteHeader">
+  <a class="lg" href="#top" aria-label="AXEM IA, haut de page">axem<sup>IA</sup></a>
+  <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mainNav">
+    <i></i><i></i><i></i>
+  </button>
+  <nav class="nav" id="mainNav" aria-label="Navigation principale">
+    <a href="#rentabilite">Rentabilité</a>
+    <a href="#securite">Sécurité</a>
+    <a href="#cadre">Cadre BTP</a>
+    <a href="#agent">Démo agent</a>
+    <a href="#coulisses">Coulisses</a>
+    <a class="btn" href="#diagnostic">Auto-diagnostic</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero on-blue" id="top" data-theme="blue">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>Dirigeants BTP · Certifié Qualiopi</span>
+        <h1 class="display">Faites tourner vos chantiers <em>plus vite, sans risque.</em></h1>
+        <p class="lead">Avant de parler d’outils, tout dirigeant se pose trois questions : <strong>combien ça rapporte</strong>, <strong>comment mes prix et dossiers sont protégés</strong>, et <strong>quel cadre reçoivent mes équipes</strong>. Testez les réponses ici en 60 secondes.</p>
+        <div class="hero-ctas">
+          <a class="btn cr" href="#rentabilite">Simuler mon gain BTP →</a>
+          <a class="btn ghost" href="#securite">Voir la sécurité &amp; le cadre</a>
+        </div>
+        <div class="hband" aria-label="Repères publics AXEM IA">
+          <div><b>122&nbsp;095</b><span>abonnés LinkedIn</span></div>
+          <div><b>Qualiopi</b><span>actions de formation</span></div>
+          <div><b>100&nbsp;% local</b><span>zéro donnée envoyée</span></div>
+        </div>
+      </div>
+
+      <div class="dial-wrap" aria-label="Cadran interactif des 4 priorités dirigeant BTP">
+        <div class="dial-stage">
+          <div class="dial-needle" aria-hidden="true"></div>
+          <div class="dial-ring" id="dialRing" role="group" aria-label="Sélecteur circulaire">
+            <svg viewBox="0 0 400 400" aria-hidden="true">
+              <defs>
+                <path id="dialArc" d="M200,36 a164,164 0 1,1 0,328 a164,164 0 1,1 0,-328"/>
+                <path id="dialArcRev" d="M200,36 a164,164 0 1,0 0,328 a164,164 0 1,0 0,-328"/>
+              </defs>
+              <circle cx="200" cy="200" r="164" fill="none" stroke="#0B0D12" stroke-width="58"/>
+              <text id="dt0" class="on" dominant-baseline="middle"><textPath href="#dialArc" startOffset="12.5%" text-anchor="middle">Rentabilité</textPath></text>
+              <text id="dt1" dominant-baseline="middle"><textPath href="#dialArc" startOffset="37.5%" text-anchor="middle">Sécurité</textPath></text>
+              <text id="dt2" dominant-baseline="middle"><textPath href="#dialArc" startOffset="62.5%" text-anchor="middle">Cadre BTP</textPath></text>
+              <text id="dt3" dominant-baseline="middle"><textPath href="#dialArc" startOffset="87.5%" text-anchor="middle">Agent IA</textPath></text>
+              <g fill="#2349FF">
+                <circle cx="200" cy="36" r="5.5" transform="rotate(0 200 200)"/>
+                <circle cx="200" cy="36" r="5.5" transform="rotate(90 200 200)"/>
+                <circle cx="200" cy="36" r="5.5" transform="rotate(180 200 200)"/>
+                <circle cx="200" cy="36" r="5.5" transform="rotate(270 200 200)"/>
+              </g>
+            </svg>
+          </div>
+          <div class="dial-center" aria-live="polite">
+            <div class="dial-icon" id="dialIcon"></div>
+            <strong id="dialTitle">Rentabilité</strong>
+            <p id="dialDesc">Simulez en 3 curseurs le temps libéré sur vos devis et chantiers.</p>
+          </div>
+        </div>
+        <div class="dial-pills" role="tablist" aria-label="Choisir une priorité">
+          <button type="button" class="dial-pill on" data-dial="0">1. Rentabilité</button>
+          <button type="button" class="dial-pill" data-dial="1">2. Sécurité</button>
+          <button type="button" class="dial-pill" data-dial="2">3. Cadre équipe</button>
+          <button type="button" class="dial-pill" data-dial="3">4. Agent BTP</button>
+        </div>
+        <a class="dial-jump" id="dialJump" href="#rentabilite">Aller au simulateur ↓</a>
+      </div>
+    </div>
+
+    <div class="wrap hmq-wrap">
+      <div class="hmq" aria-label="Écosystème d'outils maîtrisés">
+        <div class="mq">
+          <div>
+            <span><i>C</i>Claude</span><span><i>G</i>ChatGPT</span><span><i>Ge</i>Gemini</span><span><i>Co</i>Copilot</span><span><i>n8</i>n8n</span><span><i>M</i>Make</span><span><i>Z</i>Zapier</span><span><i>Gm</i>Gmail</span><span><i>Dr</i>Drive</span><span><i>Sh</i>Sheets</span>
+          </div>
+          <div aria-hidden="true">
+            <span><i>C</i>Claude</span><span><i>G</i>ChatGPT</span><span><i>Ge</i>Gemini</span><span><i>Co</i>Copilot</span><span><i>n8</i>n8n</span><span><i>M</i>Make</span><span><i>Z</i>Zapier</span><span><i>Gm</i>Gmail</span><span><i>Dr</i>Drive</span><span><i>Sh</i>Sheets</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOFS + QUALIOPI -->
+  <section class="sec sec-cream" data-theme="cream">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>En clair, sans promesse magique</span>
+        <h2 class="display">Des repères vérifiables, <em>pas du discours.</em></h2>
+      </div>
+      <ul class="rows">
+        <li>
+          <b>13,5 min</b>
+          <span>par jour et par personne pour amortir un déploiement pilote sur 12 mois<small>Hypothèse prudente : 10 encadrants BTP, 218 j/an, 48 €/h chargé, 50 % de valeur captée sur 11 800 € HT.</small></span>
+        </li>
+        <li>
+          <b>100 %</b>
+          <span>de vos réglages restent dans votre navigateur sur cette démonstration<small>Aucun compte requis, aucun suivi publicitaire, aucun envoi de vos chiffres.</small></span>
+        </li>
+        <li>
+          <b>2 associés</b>
+          <span>un seul interlocuteur, du premier échange à la mise en place terrain<small>Alexis Zeitoun (président — agents, automatisations, Claude Code) et Clément Predo (directeur général — stratégie et formation).</small></span>
+        </li>
+      </ul>
+
+      <div class="qz-box">
+        <div class="qz-badge">
+          <div class="mark">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2349FF"/><path d="M12 20.5l5.5 5.5L28 14.5" stroke="#FAF6EA" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Qualiopi</span>
+          </div>
+          <p><strong>Organisme de formation certifié</strong> au titre de la catégorie : <em>actions de formation</em> (ISQ Certification, certificat valide du 22/12/2026 au 21/12/2029).</p>
+        </div>
+        <div>
+          <h3>Ce que ça sécurise concrètement pour un dirigeant BTP</h3>
+          <ul>
+            <li>Financement possible par votre OPCO selon votre branche et dossier, sous réserve de son <strong>accord écrit préalable</strong>.</li>
+            <li>Programme, objectifs, durée et prix transmis <strong>par écrit avant toute inscription</strong>.</li>
+            <li>Évaluation des acquis à l’issue de la session et publication transparente des indicateurs recueillis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI SIMULATOR -->
+  <section class="sec sec-cream2" id="rentabilite" data-theme="cream">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>01 · Comment faire de l’argent avec l’IA</span>
+        <h2 class="display">Combien ça vous rapporte, <em>hypothèses ouvertes.</em></h2>
+        <p>Réglez votre équipe bureau/encadrement (conducteurs de travaux, métreurs, chargés d’affaires, admin, direction). Par défaut, nous appliquons un <strong>filtre de réalisme de 50 %</strong> : seule la moitié du temps libéré est comptée comme valeur réellement captée.</p>
+      </div>
+
+      <div class="roi-grid">
+        <div class="roi-controls">
+          <div>
+            <span class="preset-label">Scénario d’investissement indicatif (modifiable)</span>
+            <div class="presets" id="budgetPresets">
+              <button type="button" class="chip" data-invest="2500">Diagnostic · 2 500 €</button>
+              <button type="button" class="chip on" data-invest="11800">Pilote BTP · 11 800 €</button>
+              <button type="button" class="chip" data-invest="18880">Année 1 complète · 18 880 €</button>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top"><label for="rUsers">Utilisateurs réguliers (bureau / encadrement)</label><span class="slider-val" id="vUsers">10 pers.</span></div>
+            <input type="range" id="rUsers" min="3" max="40" step="1" value="10">
+            <span class="slider-hint">Ex. pour une PME BTP de 25–35 salariés : conducteurs, chiffreurs, assistantes, direction.</span>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top"><label for="rCost">Coût horaire employeur chargé moyen</label><span class="slider-val" id="vCost">48 €/h</span></div>
+            <input type="range" id="rCost" min="30" max="90" step="1" value="48">
+            <span class="slider-hint">Base coût interne (pas de surestimation en chiffre d’affaires théorique).</span>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top"><label for="rMin">Temps moyen gagné / jour / personne</label><span class="slider-val" id="vMin">25 min</span></div>
+            <input type="range" id="rMin" min="5" max="60" step="5" value="25">
+            <span class="slider-hint">Comptes rendus de chantier, tri CCTP, relances devis, synthèses mails.</span>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top"><label for="rInvest">Budget d’accompagnement (HT)</label><span class="slider-val" id="vInvest">11 800 €</span></div>
+            <input type="range" id="rInvest" min="2000" max="30000" step="20" value="11800">
+            <span class="slider-hint">Base 218 jours ouvrés/an. Devis écrit sur mesure avant toute mission.</span>
+          </div>
+
+          <div>
+            <span class="preset-label">Part du temps réellement transformée en valeur</span>
+            <div class="presets" id="capPresets">
+              <button type="button" class="chip on" data-cap="0.5">Prudent · 50 %</button>
+              <button type="button" class="chip" data-cap="0.7">Réaliste · 70 %</button>
+              <button type="button" class="chip" data-cap="1">Brut · 100 %</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="roi-out" aria-live="polite">
+          <div class="roi-hero-kpi">
+            <div>
+              <span class="lbl">Valeur annuelle estimée (base <span id="outCapLbl">50 %</span> captée)</span>
+              <b id="outValYr">21 800 €</b>
+            </div>
+            <span class="roi-badge" id="outBadge">ROI an 1 : +85 %</span>
+          </div>
+
+          <ul class="kpi-rows">
+            <li>
+              <i class="trait" aria-hidden="true"></i>
+              <b id="outHours">908 h</b>
+              <span>Temps libéré / an<small id="outEtp">≈ 0,60 ETP (base 218 j × 7 h)</small></span>
+            </li>
+            <li>
+              <i class="trait" aria-hidden="true"></i>
+              <b id="outPayback">6,5 mois</b>
+              <span>Amortissement prudent<small id="outPaySub">sur 11 800 € HT</small></span>
+            </li>
+            <li>
+              <i class="trait" aria-hidden="true"></i>
+              <b id="outBreak">13,5 min/j</b>
+              <span>Seuil d’équilibre, 12 mois<small>par personne et par jour</small></span>
+            </li>
+            <li>
+              <i class="trait" aria-hidden="true"></i>
+              <b id="outBrut">43 600 €</b>
+              <span>Valeur brute théorique<small>avant filtre de réalisme</small></span>
+            </li>
+          </ul>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <strong>Trajectoire cumulée (mois 0 → 18)</strong>
+              <div class="chart-legend">
+                <span><i style="background:#2349FF"></i>Valeur cumulée</span>
+                <span><i style="background:#FAF6EA"></i>Coût HT</span>
+              </div>
+            </div>
+            <svg class="chart-svg" id="roiChart" viewBox="0 0 540 210" role="img" aria-label="Graphique de rentabilité cumulée sur 18 mois"></svg>
+          </div>
+
+          <p class="roi-note"><strong>Lecture dirigeant :</strong> simulation indicative et non contractuelle. Le temps gagné ne crée de la marge que s’il est réinvesti (plus de devis traités, meilleur suivi chantier, moins de reprises). Sur un vrai projet, la mesure se fait <em>avant / après</em> sur un périmètre pilote.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY SWITCH -->
+  <section class="sec sec-ink on-ink" id="securite" data-theme="ink">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>02 · Sécurité des données BTP</span>
+        <h2 class="display">Où partent vos prix unitaires et <em>vos CCTP ?</em></h2>
+        <p>Un dirigeant ne craint pas l’IA — il craint qu’un devis ou un dossier confidentiel fuite depuis un compte gratuit. Basculez l’interrupteur pour voir ce qui change concrètement.</p>
+      </div>
+
+      <div class="sec-switch-bar">
+        <div class="seg-toggle" role="group" aria-label="Comparer le flux de données">
+          <button type="button" class="seg-btn on bad" id="btnBad" aria-pressed="true">Sans cadre (aujourd’hui)</button>
+          <button type="button" class="seg-btn" id="btnGood" aria-pressed="false">Avec AXEM IA (encadré)</button>
+        </div>
+        <span class="status-chip bad" id="secStatus" aria-live="polite">⚠ Risque de fuite &amp; zéro traçabilité</span>
+      </div>
+
+      <div class="sec-flow" id="secFlow" aria-live="polite"></div>
+
+      <div class="commit-grid">
+        <div class="commit"><b>Contrats pro (DPA)</b><p>Aucun compte grand public gratuit pour traiter des dossiers : uniquement des offres pro avec accord de sous-traitance RGPD.</p></div>
+        <div class="commit"><b>Anonymisation simple</b><p>Une règle claire avant envoi : noms clients, SIRET, coordonnées bancaires et marges nettes sensibles sont retirés si nécessaire.</p></div>
+        <div class="commit"><b>Propriété &amp; réversibilité</b><p>Vos données, prompts et automatisations vous appartiennent. Zéro dépendance technique enfermante chez AXEM IA.</p></div>
+        <div class="commit"><b>Fiche sécurité 1 page</b><p>Un récapitulatif clair des outils retenus, lieux d’hébergement et accès pour répondre aux questions d’un client ou auditeur.</p></div>
+      </div>
+
+      <div class="honesty-strip">
+        <strong>Transparence avant tout :</strong> AXEM IA n’affiche pas de certification ISO 27001 imaginaire ni de promesse « zéro risque absolu ». Si un modèle américain est retenu via API pro, les modalités de transfert et d’hébergement sont écrites noir sur blanc avant le démarrage.
+      </div>
+    </div>
+  </section>
+
+  <!-- CADRE BTP (MATRIX) -->
+  <section class="sec sec-cream" id="cadre" data-theme="cream">
+    <div class="wrap">
+      <div class="pale-shell">
+        <div class="sec-head" style="margin-bottom:26px">
+          <span class="eyebrow" style="background:rgba(11,13,18,.08)"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>03 · Cadre d’utilisation employés</span>
+          <h2 class="display">Ni l’anarchie, ni l’interdiction : <em>un code couleur clair.</em></h2>
+          <p>Cliquez sur un métier pour voir le kit concret que vos équipes appliquent dès le lundi matin — sans jargon juridique.</p>
+        </div>
+
+        <div class="tabs" id="metierTabs" role="tablist" aria-label="Métiers du BTP"></div>
+        <div class="rag-grid" id="ragGrid" aria-live="polite"></div>
+
+        <div class="cadre-foot">
+          <p><strong>Bonus réglementaire :</strong> l’article 4 du règlement européen sur l’IA s’applique depuis le <strong>2 février 2025</strong>. Le règlement <strong>(UE) 2026/1744</strong> dit « Omnibus numérique », en vigueur depuis le 27 juillet 2026, l’a réécrit en <strong>obligation de moyens</strong> : prendre des mesures pour soutenir le développement de la <em>littératie IA</em> des personnes qui utilisent ces outils, sans niveau imposé individu par individu. La charte + la formation terrain constituent cette preuve documentée.</p>
+          <button type="button" class="btn" id="openMemo">Voir la charte 1 page (aperçu)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENT DEMO -->
+  <section class="sec sec-blue on-blue" id="agent" data-theme="blue">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>04 · Ce qui se répète tourne tout seul</span>
+        <h2 class="display">Testez un agent IA BTP <em>en direct.</em></h2>
+        <p>Choisissez une situation de terrain, lancez la simulation, puis validez d’un clic. Rien ne part jamais sans validation humaine.</p>
+      </div>
+
+      <div class="agent-controls">
+        <div class="scn-tabs" id="scnTabs" role="tablist" aria-label="Scénarios métier"></div>
+        <button type="button" class="btn cr" id="runAgent">▶ Lancer la simulation</button>
+      </div>
+
+      <div class="agent-layout">
+        <div class="agent-steps" id="agentSteps"></div>
+        <div class="agent-preview" aria-live="polite">
+          <div class="pv-head">
+            <strong id="pvTitle">Aperçu du livrable préparé</strong>
+            <span class="pv-tag">Exemple simulé</span>
+          </div>
+          <div class="pv-body" id="pvBody"></div>
+          <div class="pv-foot">
+            <span id="pvStatus" style="font-size:13.5px;opacity:.75">En attente de validation dirigeant</span>
+            <button type="button" class="btn bl" id="validateBtn">✓ Valider avant envoi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTO-DIAGNOSTIC -->
+  <section class="sec sec-cream" id="diagnostic" data-theme="cream">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>05 · Auto-diagnostic express (zéro email demandé)</span>
+        <h2 class="display">Où en est votre entreprise BTP <em>en 5 questions ?</em></h2>
+        <p>Calcul instantané dans votre navigateur. Aucune adresse email requise, aucun cookie tiers.</p>
+      </div>
+
+      <div class="quiz-shell">
+        <div>
+          <div class="q-prog"><i id="qProg" style="width:20%"></i></div>
+          <span class="q-step-lbl" id="qStepLbl">Question 1 sur 5</span>
+          <h3 class="q-title" id="qTitle"></h3>
+          <div class="q-opts" id="qOpts"></div>
+          <div class="q-nav">
+            <button type="button" class="btn ghost-dk" id="qPrev" disabled>← Précédent</button>
+            <button type="button" class="btn ghost-dk" id="qReset">Recommencer</button>
+          </div>
+        </div>
+
+        <aside class="q-side" aria-live="polite">
+          <div class="score-ring">
+            <div class="score-big" id="qScore">—</div>
+            <div>
+              <strong id="qLevel" style="font-size:18px;display:block">Répondez aux 5 questions</strong>
+              <span style="font-size:13.5px;opacity:.75" id="qSub">Score de préparation /100 calculé en local</span>
+            </div>
+          </div>
+          <div class="pillar-bars">
+            <div class="pb"><span>Potentiel temps &amp; marge <b id="pRoi">0 %</b></span><div class="bar"><i id="bRoi" style="width:0%"></i></div></div>
+            <div class="pb"><span>Sécurité des données <b id="pSec">0 %</b></span><div class="bar"><i id="bSec" style="width:0%"></i></div></div>
+            <div class="pb"><span>Cadre &amp; littératie équipe <b id="pCad">0 %</b></span><div class="bar"><i id="bCad" style="width:0%"></i></div></div>
+          </div>
+          <div class="q-reco" id="qReco">
+            <b>Votre recommandation s’affichera ici</b>
+            Répondez honnêtement : l’objectif est d’identifier la première étape la plus rentable et la plus sûre.
+          </div>
+          <button type="button" class="btn bl" id="copyDiag" disabled>Copier mon bilan</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD STICKY -->
+  <section class="sec sec-cream2" id="methode" data-theme="cream">
+    <div class="wrap meth-in">
+      <div class="meth-sticky">
+        <span class="eyebrow"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>Méthode terrain</span>
+        <h2 class="display" style="margin-top:16px">Un premier échange, <em>puis du concret.</em></h2>
+        <div class="meth-illu">
+          <svg viewBox="0 0 360 220" fill="none" aria-hidden="true">
+            <rect x="20" y="160" width="320" height="4" rx="2" fill="#FAF6EA" opacity=".5"/>
+            <path d="M55 160V95l55-30 55 30v65" stroke="#FAF6EA" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="82" y="122" width="26" height="38" rx="3" stroke="#C8D4FF" stroke-width="4"/>
+            <rect x="122" y="114" width="20" height="20" rx="3" stroke="#C8D4FF" stroke-width="4"/>
+            <path d="M210 160V60h85v100" stroke="#FAF6EA" stroke-width="5" stroke-linejoin="round"/>
+            <line x1="210" y1="60" x2="325" y2="60" stroke="#C8D4FF" stroke-width="5" stroke-linecap="round"/>
+            <line x1="295" y1="60" x2="295" y2="108" stroke="#C8D4FF" stroke-width="3.5" stroke-dasharray="6 5"/>
+            <rect x="282" y="108" width="26" height="18" rx="3" fill="#FAF6EA"/>
+            <circle cx="252" cy="40" r="14" stroke="#FAF6EA" stroke-width="4"/>
+            <path d="M247 40l3.5 3.5 6.5-7" stroke="#FAF6EA" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <div class="step-row"><b>1</b><h3>Échange offert (30 min)</h3><p>On comprend vos métiers, vos irritants administratifs et vos outils actuels (Outlook, Excel, Google, ERP chantier).</p></div>
+        <div class="step-row"><b>2</b><h3>Diagnostic IA BTP</h3><p>Cartographie métier par métier des gains rapides, des risques de données et des cas où l’IA n’a aucun intérêt.</p></div>
+        <div class="step-row"><b>3</b><h3>Cadre &amp; formation sur vos dossiers</h3><p>Charte Vert/Orange/Rouge d’une page + sessions pratiques sur vos vrais cas (anonymisés) pour ancrer les bons réflexes.</p></div>
+        <div class="step-row"><b>4</b><h3>Automatisations &amp; suivi</h3><p>On branche uniquement ce qui est rentable (relances devis, CR chantier, tri CCTP), avec mesure avant/après et interlocuteur unique.</p></div>
+        <div class="step-cta">
+          <a class="btn bl" href="https://cal.com/clement-predo-pwh2dk/echange-30min" target="_blank" rel="noopener">Réserver l’échange de 30 min — c’est offert</a>
+          <span>Agenda réel d’AXEM IA. Aucun engagement, aucune carte bancaire.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COULISSES (ÉPREUVE) -->
+  <section class="sec sec-ink on-ink" id="coulisses" data-theme="ink">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>Transparence méthode · Épreuve Chef de projet IA</span>
+        <h2 class="display">Comment j’ai construit ce site, <em>étape par étape.</em></h2>
+        <p>Outil utilisé, consigne donnée à l’IA, ce qui a réellement raté et la correction apportée — sans embellir le parcours. La dernière étape est un script qui contrôle les chiffres de cette page ; il est livré avec elle.</p>
+      </div>
+
+      <div class="log-list">
+        <details class="log-item" open>
+          <summary><span class="log-num">01</span><span>Cadrage : passer de la « peur IA » au regard d’un dirigeant BTP</span></summary>
+          <div class="log-grid">
+            <div class="log-cell"><small>Outil</small>Analyse documentaire + échange itératif avec IA (Gemini).</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>« Mets-toi à la place d’un dirigeant BTP qui doit signer : comment gagne-t-il de l’argent, comment ses données sont protégées, quel cadre reçoivent ses équipes ? »</div>
+            <div class="log-cell fail"><small>Ce qui a raté</small>La première trame insistait surtout sur le risque juridique et la conformité — anxiogène, peu vendeur pour un patron de PME.</div>
+            <div class="log-cell fix"><small>Correction</small>Réorganisation en 4 réponses immédiates : Rentabilité → Sécurité → Cadre équipe → Démo concrète d’agent IA.</div>
+          </div>
+        </details>
+
+        <details class="log-item">
+          <summary><span class="log-num">02</span><span>Vérification des chiffres &amp; garde-fous anti-surpromesse</span></summary>
+          <div class="log-grid">
+            <div class="log-cell"><small>Outil</small>Recalcul des scénarios à la main, en échange itératif avec l’IA. Le vérificateur automatisé est venu plus tard, à l’étape 07 — et il a trouvé ce que ce recalcul avait laissé passer.</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>« Recalcule chaque scénario pour 10 encadrants BTP (48 €/h, 218 j/an) et vérifie le seuil d’amortissement à 100 % puis à 50 % réellement capté. »</div>
+            <div class="log-cell fail"><small>Ce qui a raté</small>Valoriser 100 % du temps gagné donnait un ROI trop beau pour être cru par un dirigeant ou un DAF (et frôlait l’engagement implicite).</div>
+            <div class="log-cell fix"><small>Correction</small>Application par défaut d’un filtre prudent de 50 % capté, mention « simulation indicative non contractuelle » et zéro faux cas client.</div>
+          </div>
+        </details>
+
+        <details class="log-item">
+          <summary><span class="log-num">03</span><span>Direction artistique &amp; respect strict des droits</span></summary>
+          <div class="log-grid">
+            <div class="log-cell"><small>Outil</small>Lecture du code HTML public d’axem-ia.fr + consignes de la page d’épreuve.</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>« Reproduis l’univers exact (#2349FF, #FAF6EA, #0B0D12, Fraunces + Instrument Sans) et le rythme éditorial sans emprunter de photos ni de visages. »</div>
+            <div class="log-cell fail"><small>Ce qui a raté</small>Les feuilles de style externes (<code>site-10.css</code>) n’étaient pas incluses dans le copier-coller HTML, rendant certaines teintes secondaires incertaines.</div>
+            <div class="log-cell fix"><small>Correction</small>Création de nuances cohérentes (<code>#F0EADF</code>, <code>#C8D4FF</code>) et 100 % d’illustrations SVG vectorielles originales (zéro image tierce). Les résultats du simulateur ont ensuite quitté les cases de tableau de bord pour reprendre le traitement des chiffres d’axem-ia.fr : nombre en Fraunces à gauche, libellé aligné à droite, filets de 2 px — et le filet se redessine à chaque fois que la valeur change.</div>
+          </div>
+        </details>
+
+        <details class="log-item">
+          <summary><span class="log-num">04</span><span>Développement du site statique autonome (1 seul fichier)</span></summary>
+          <div class="log-grid">
+            <div class="log-cell"><small>Outil</small>HTML5 / CSS3 / JavaScript natif généré et contrôlé en Python.</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>« Construis un fichier unique <code>index.html</code> ouvrable sans compte ni serveur, avec cadran rotatif, graphique ROI SVG dynamique, bascule sécurité, matrice BTP, agent simulé et quiz local. »</div>
+            <div class="log-cell fail"><small>Ce qui a raté</small>Risque classique de dépendance externe (librairies JS/CSS de graphiques cassées ou lentes) et surcharge visuelle sur mobile.</div>
+            <div class="log-cell fix"><small>Correction</small>Zéro framework externe (graphique SVG codé nativement), menu burger mobile, mode réduction d’animation respecté et traitement 100 % local.</div>
+          </div>
+        </details>
+
+        <details class="log-item">
+          <summary><span class="log-num">05</span><span>Tests de rendu, lisibilité et mise en ligne en lien direct</span></summary>
+          <div class="log-grid">
+            <div class="log-cell"><small>Outil</small>Validation structurelle automatisée (balises, ancres, JS) + vérification sur ordinateur &amp; téléphone en navigation privée.</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>« Vérifie que chaque curseur, onglet, modale imprimable et lien fonctionne sans erreur et sans aucune fenêtre de connexion. »</div>
+            <div class="log-cell fail"><small>Ce qui a raté</small>Attention à l’envoi d’une démo HTML brute par email : les recruteurs devraient la télécharger au lieu de cliquer.</div>
+            <div class="log-cell fix"><small>Correction</small>Déploiement statique HTTPS sans compte (type Netlify Drop / GitHub Pages) pour offrir un lien cliquable immédiat.</div>
+          </div>
+        </details>
+
+        <details class="log-item">
+          <summary><span class="log-num">06</span><span>Limites assumées &amp; ce que j’améliorerais en entreprise</span></summary>
+          <div class="log-grid">
+            <div class="log-cell"><small>Outil</small>Revue critique produit &amp; sécurité.</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>« Liste honnêtement ce qui manque encore par rapport à un vrai déploiement client AXEM IA. »</div>
+            <div class="log-cell fail"><small>Ce qui manque encore</small>Pas encore de vrais retours chiffrés signés d’un client BTP, ni d’agent connecté à un vrai ERP chantier / CRM.</div>
+            <div class="log-cell fix"><small>Suite logique en alternance</small>Mesurer un pilote réel avant/après, brancher n8n/Make sur les outils du client, et intégrer une vraie fiche sécurité &amp; un parcours mobile terrain.</div>
+          </div>
+        </details>
+
+        <details class="log-item">
+          <summary><span class="log-num">07</span><span>Audit contradictoire : un script qui vérifie ma propre page</span></summary>
+          <div class="log-grid">
+            <div class="log-cell"><small>Outil</small>Python (bibliothèque standard) et Chromium sans interface, 29 décembre. Le script est livré avec la page : <code>python3 verification_chiffres.py index.html</code>.</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>« Ne crois rien de ce que la page affiche. Relis le HTML livré, recalcule chaque chiffre depuis les hypothèses de base, et signale tout écart. »</div>
+            <div class="log-cell fail"><small>Ce qui a raté</small>Le vérificateur a trouvé deux défauts que l’œil ne voyait pas : le bouton « Diagnostic · 2 500 € » plaçait en réalité le curseur sur 2 600 €, et « Année 1 complète · 18 880 € » sur 18 800 € — le pas du curseur était resté à 200. Et ma première version du vérificateur a signalé deux faux écarts, parce qu’elle comparait une espace fine insécable à une espace ordinaire.</div>
+            <div class="log-cell fix"><small>Correction</small>Pas du curseur ramené à 20 : les trois scénarios tombent juste. Vérificateur corrigé, puis publié avec la page — il recalcule les six chiffres affichés et sort en erreur au moindre écart. Un chiffre qu’on ne peut pas recontrôler est une affirmation, pas une preuve.</div>
+          </div>
+        </details>
+
+        <details class="log-item">
+          <summary><span class="log-num">08</span><span>D’une page BTP à un gabarit de verticales</span></summary>
+          <div class="log-grid">
+            <div class="log-cell"><small>Outil</small>Restructuration du fichier, puis vérification automatisée que le rendu n’avait pas bougé d’un caractère.</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>« Sors tout ce qui est propre au BTP du code et regroupe-le dans un seul objet. La mécanique ne doit plus connaître le secteur. »</div>
+            <div class="log-cell fail"><small>Ce qui a raté</small>Deux restes de BTP codés en dur dans la mécanique : les libellés des onglets de scénarios, écrits dans le HTML, et la clé <code>'devis'</code> appelée en dur au premier affichage de l’agent. Tant qu’ils étaient là, « il suffit de remplacer l’objet » était à moitié faux.</div>
+            <div class="log-cell fix"><small>Correction</small>Tout le contenu sectoriel vit dans un objet <code>SECTEUR</code> en tête de fichier. Pour le prouver, j’ai écrit une seconde verticale complète — cabinets d’expertise comptable — et je l’ai substituée : les cinq pôles, les trois scénarios, la bascule sécurité et le questionnaire changent, sans toucher une ligne de mécanique. Restent les titres de sections, la FAQ et la charte, encore dans le HTML : une heure de travail, pas une réécriture. Ce n’est pas une page BTP, c’est la première verticale.</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec sec-cream" id="faq" data-theme="cream">
+    <div class="wrap faq-in">
+      <div>
+        <span class="eyebrow"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>Questions fréquentes</span>
+        <h2 class="display" style="margin-top:16px">Les objections <em>qu’on entend vraiment.</em></h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>Mes conducteurs de travaux n’ont pas le temps d’apprendre l’IA.</summary><p>C’est justement pour eux qu’on part de leurs vrais dossiers : un compte rendu dicté après réunion de chantier, une synthèse d’appel d’offres ou une relance fournisseur. L’objectif est de rendre 20 à 30 minutes dès la première semaine, pas de faire un cours théorique.</p></details>
+        <details><summary>Mes prix unitaires et dossiers clients peuvent-ils fuiter chez un concurrent ?</summary><p>Le risque vient surtout des comptes personnels gratuits utilisés sans règle. Avec un compte professionnel contractualisé (DPA) et des consignes d’anonymisation simples (retrait des prix nets sensibles ou coordonnées si besoin), les données restent encadrées et tracées.</p></details>
+        <details><summary>Est-ce que la formation est finançable par mon OPCO ?</summary><p>AXEM IA est un organisme de formation certifié Qualiopi au titre des actions de formation. La prise en charge dépend de votre branche, de votre OPCO et du dossier — son accord écrit reste obligatoire avant le début de la session.</p></details>
+        <details><summary>En combien de temps voit-on un premier résultat ?</summary><p>Sur la partie formation, les premiers cas sont traités le jour même sur vos propres fichiers. Sur la partie automatisation, un premier flux simple (tri de demandes de devis, préparation de compte rendu) se teste généralement sur un périmètre pilote avant d’étendre.</p></details>
+        <details><summary>Que se passe-t-il si l’IA fait une erreur dans un devis ou un document technique ?</summary><p>Règle non négociable : aucune décision engageante, aucun prix, aucune clause de sécurité ni aucun mail client ne part sans relecture et validation humaine. L’IA prépare le brouillon en 30 secondes ; votre expertise métier valide en 1 minute.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a class="lg" href="#top">axem<sup>IA</sup></a>
+        <p>Rendre l’IA simple, rentable et actionnable.</p>
+      </div>
+      <div class="ft-links">
+        <a class="btn cr" href="https://axem-ia.fr/" target="_blank" rel="noopener">Visiter axem-ia.fr ↗</a>
+        <a class="btn ghost" href="mailto:contact@axem-ia.fr">contact@axem-ia.fr</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>Démonstration interactive réalisée pour l’épreuve alternance Chef de projet IA · Spécial dirigeants BTP.</span>
+      <span>100 % local dans le navigateur · Simulations indicatives non contractuelles · Illustrations vectorielles originales.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL CHARTE 1 PAGE -->
+<div class="modal-bg" id="memoModal" role="dialog" aria-modal="true" aria-labelledby="memoTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:8px">Modèle · Charte équipe BTP (1 page)</span>
+        <h3 class="display" id="memoTitle" style="font-size:28px">Règles d’usage de l’IA — <em>à lire en 60 secondes.</em></h3>
+      </div>
+      <button type="button" class="modal-close" id="closeMemo" aria-label="Fermer l'aperçu">×</button>
+    </div>
+    <p style="font-size:14.5px;opacity:.85">Outil validé par la direction : <strong>comptes professionnels contractualisés uniquement</strong> (aucun compte gratuit personnel pour les dossiers d’entreprise). Toute sortie engageant un prix, un délai ou la sécurité exige une relecture humaine.</p>
+    <div class="memo-grid">
+      <div class="memo-col g"><strong>VERT · Autonomie</strong>Reformuler un mail, résumer une norme/DTU publique, structurer un modèle vierge, préparer des idées de réponse commerciale sans donnée sensible.</div>
+      <div class="memo-col o"><strong>ORANGE · Encadré + relecture</strong>Synthèse de CCTP ou devis anonymisés, brouillon de compte rendu de chantier, comparaison de devis sans nom client. <em>Validation humaine avant envoi.</em></div>
+      <div class="memo-col r"><strong>ROUGE · Interdit</strong>Données personnelles salariés/santé, pièces bancaires, prix de revient nets non protégés dans un outil grand public, envoi automatique au client.</div>
+    </div>
+    <p style="font-size:13.5px;opacity:.76;margin-bottom:18px">En cas de doute : anonymiser ou demander au référent IA interne avant de copier-coller. Mise à jour semestrielle dans le cadre du suivi de littératie IA (AI Act, article 4, réécrit par le règlement (UE) 2026/1744).</p>
+    <div class="modal-actions" style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn bl" onclick="window.print()">Imprimer / PDF 1 page</button>
+      <button type="button" class="btn ghost-dk" id="copyMemo">Copier le texte</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  /* ------------------------------------------------------------------
+     LE SECTEUR, EN UN SEUL ENDROIT.
+
+     Tout ce qui est propre au BTP vit ici : les quatre priorités du
+     cadran, les deux états du flux de données, la matrice métier, les
+     scénarios d'agent et le questionnaire.
+
+     Ouvrir une nouvelle verticale — cabinets comptables, industrie,
+     santé — ne demande pas de toucher au reste du fichier : on duplique
+     cet objet et on le remplit. La mécanique en dessous ne connaît pas
+     le BTP, elle ne connaît que SECTEUR.
+     ------------------------------------------------------------------ */
+  const SECTEUR = {
+    id: 'btp',
+    nom: 'BTP',
+
+    dial: [
+        {
+          title: 'Rentabilité',
+          desc: 'Simulez en 3 curseurs le temps libéré sur vos devis et chantiers.',
+          cta: 'Aller au simulateur ↓',
+          href: '#rentabilite',
+          icon: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>'
+        },
+        {
+          title: 'Sécurité',
+          desc: 'Comparez vos flux de prix et CCTP : sans cadre vs encadré DPA.',
+          cta: 'Voir la bascule sécurité ↓',
+          href: '#securite',
+          icon: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>'
+        },
+        {
+          title: 'Cadre BTP',
+          desc: 'La matrice Feu Vert / Orange / Rouge prête par métier dès lundi.',
+          cta: 'Explorer la matrice ↓',
+          href: '#cadre',
+          icon: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg>'
+        },
+        {
+          title: 'Agent IA',
+          desc: 'Lancez une simulation de devis, CCTP ou compte rendu chantier.',
+          cta: 'Tester l’agent en direct ↓',
+          href: '#agent',
+          icon: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+        }
+      ],
+
+    securite: {
+        bad: {
+          chip: '⚠ Risque de fuite & zéro traçabilité',
+          nodes: [
+            { num: '01', title: 'Dossier BTP complet', text: 'CCTP, prix unitaires, noms clients et marges copiés tels quels depuis le PC.', pill: 'Données brutes exposées', ic: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6' },
+            { num: '02', title: 'Compte gratuit perso', text: 'Coller-envoyer sur un compte non contractualisé (sans accord RGPD / DPA).', pill: 'Hors contrôle IT', ic: 'M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z' },
+            { num: '03', title: 'Aucune trace interne', text: 'Impossible de savoir qui a collé quoi, ni si la connaissance part avec un salarié.', pill: 'Zéro registre', ic: 'M3 3l18 18M10.58 10.58A2 2 0 0 0 12 14a2 2 0 0 0 1.42-.58M9.88 4.24A10.94 10.94 0 0 1 12 4c5 0 9.27 3.11 11 8a11.77 11.77 0 0 1-2.16 3.19' },
+            { num: '04', title: 'Envoi client non vérifié', text: 'Risque d’erreur de quantité, clause inventée ou chiffre erroné envoyé au MOE.', pill: 'Risque commercial', ic: 'M18 6L6 18M6 6l12 12' }
+          ]
+        },
+        good: {
+          chip: '✓ Flux pro encadré, anonymisé & relu',
+          nodes: [
+            { num: '01', title: 'Tri & anonymisation simple', text: 'Les éléments sensibles (nom client, marge nette, santé) sont retirés selon la règle 1 page.', pill: 'Filtré avant envoi', ic: 'M22 3H2l8 9.46V19l4 2v-8.54L22 3z' },
+            { num: '02', title: 'Compte pro avec DPA', text: 'Outil entreprise validé, avec contrat de sous-traitance conforme au RGPD.', pill: 'Contractualisé', ic: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4' },
+            { num: '03', title: 'Registre & propriété client', text: 'Prompts, workflows et règles appartiennent à l’entreprise : réversible et transmissible.', pill: 'Capitalisé & tracé', ic: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20 M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z' },
+            { num: '04', title: 'Validation humaine d’un clic', text: 'L’agent prépare le brouillon structuré ; le responsable relit et valide avant diffusion.', pill: 'Humain décideur', ic: 'M20 6L9 17l-5-5' }
+          ]
+        }
+      },
+
+    matrice: [
+        {
+          name: 'Chantiers & Travaux',
+          g: ['Reformuler un email de coordination lot technique', 'Résumer un extrait de DTU ou guide public', 'Préparer une trame vierge de réunion de chantier'],
+          o: ['Structurer des notes terrain / dictée en CR de chantier (relecture avant envoi)', 'Lister les réserves et priorités sur une liste anonymisée', 'Préparer un brouillon de planning de reprise'],
+          r: ['Copier un dossier PPSPS nominatif ou visite médicale dans un compte perso', 'Valider une consigne sécurité/levage générée sans contrôle ingénieur', 'Diffuser un CR engageant des pénalités sans relecture conducteur']
+        },
+        {
+          name: 'Devis & Appels d’offres',
+          g: ['Corriger le style d’une présentation entreprise publique', 'Créer une checklist générique de pièces administratives', 'Rédiger un modèle vierge de relance devis'],
+          o: ['Résumer un CCTP / RC anonymisé pour repérer délais et pénalités', 'Préparer la liste des questions à poser au maître d’œuvre', 'Brouillon de mémoire technique à partir de vos références validées'],
+          r: ['Coller vos déboursés secs, marges nettes ou remises confidentielles sur un outil gratuit', 'Envoyer un chiffrage final ou une variante technique sans vérification métreur', 'Copier des données bancaires client ou RIB']
+        },
+        {
+          name: 'Achats & Sous-traitants',
+          g: ['Rédiger une demande de cotation standardisée', 'Construire un tableau Excel de comparaison de prix', 'Préparer une relance courtoise de retard de livraison'],
+          o: ['Comparer deux devis fournisseurs anonymisés (exclusions, délais, garanties)', 'Vérifier les mentions attendues sur un modèle de contrat sous-traitance', 'Préparer la synthèse de suivi des attestations manquantes'],
+          r: ['Charger les pièces d’identité, Kbis complets ou attestations nominatives hors outil pro', 'Confirmer une commande engageante automatiquement sans signature', 'Partager des grilles tarifaires exclusives d’un fournisseur']
+        },
+        {
+          name: 'RH & Administratif',
+          g: ['Rédiger une annonce de poste chef d’équipe ou conducteur', 'Structurer un livret d’accueil sécurité générique', 'Améliorer la clarté d’un email interne'],
+          o: ['Préparer une trame d’entretien annuel ou plan de montée en compétence', 'Résumer un document de veille sociale publique (convention BTP)', 'Préparer un brouillon de relance impayé relu par la direction'],
+          r: ['Coller des bulletins de paie, arrêts maladie, sanctions ou CV complets non protégés', 'Automatiser une décision de recrutement ou de licenciement', 'Stocker des données personnelles salariés dans un historique public']
+        },
+        {
+          name: 'Direction & Finances',
+          g: ['Structurer une note de cadrage trimestrielle vierge', 'Préparer une liste d’objectifs pour un comité de pilotage', 'Résumer une étude sectorielle publique du bâtiment'],
+          o: ['Commenter un tableau de marges chantier agrégé/anonymisé', 'Préparer les questions à poser à l’expert-comptable ou banquier', 'Simuler des scénarios de capacité / recrutement sur hypothèses'],
+          r: ['Exporter une balance comptable complète nominative dans un compte non contractualisé', 'Signer un engagement financier ou juridique uniquement sur avis IA', 'Laisser des collaborateurs sans consigne écrite sur les outils autorisés']
+        }
+      ],
+
+    scenarios: {
+        devis: {
+          onglet: 'Demande de devis',
+          title: 'Demande de devis — Rénovation plateau 140 m²',
+          steps: [
+            { k: '01 · Entrée', t: 'Un mail client arrive', p: 'Demande de rénovation intérieure (plâtrerie, peinture, sols) à Nanterre sous 8 semaines.' },
+            { k: '02 · Extraction IA', t: 'Analyse des infos clés', p: 'Surface, lieu, lots demandés, pièces manquantes (plan coté, accès ascenseur, contraintes horaire).' },
+            { k: '03 · Suivi pipeline', t: 'Fiche ajoutée au tableau', p: 'Prospect qualifié, statut « Visite à planifier », relance programmée à J+4.' },
+            { k: '04 · Validation', t: 'Vous validez d’un clic', p: 'Rien n’est envoyé au client sans votre relecture du texte et des créneaux proposés.' }
+          ],
+          preview: [
+            { l: 'Infos extraites', t: 'Rénovation 140 m² · Nanterre (92) · Lots : cloisons, peinture, revêtement sol · Délai cible : 8 semaines.' },
+            { l: 'Pièces à demander avant chiffrage', t: 'Plan coté ou relevé, disponibilité site (occupé/vide), photos accès livraison.' },
+            { l: 'Brouillon de réponse préparé', t: '« Bonjour, merci pour votre demande sur votre plateau de 140 m². Pour vous remettre un devis fiable, pouvons-nous caler une visite technique de 30 min cette semaine (mardi 10 h ou jeudi 14 h) ? »' }
+          ],
+          doneTxt: '✓ Réponse validée (simulation) — prête à partir et enregistrée dans le suivi.'
+        },
+        cctp: {
+          onglet: 'Analyse CCTP (80 p.)',
+          title: 'Appel d’offres — Synthèse CCTP 80 pages (lot CVC / Plomberie)',
+          steps: [
+            { k: '01 · Entrée', t: 'PDF anonymisé déposé', p: 'Dossier de consultation déposé dans l’espace pro contractualisé (coordonnées sensibles retirées).' },
+            { k: '02 · Extraction IA', t: 'Repérage clauses critiques', p: 'Délais d’exécution, pénalités de retard, variantes autorisées et exigences essais/mise en service.' },
+            { k: '03 · Préparation', t: 'Liste des questions MOE', p: '5 points ambigus relevés pour sécuriser le chiffrage avant remise de l’offre.' },
+            { k: '04 · Validation', t: 'Relecture métreur', p: 'Le chargé d’affaires contrôle les articles cités et valide avant dépôt des questions.' }
+          ],
+          preview: [
+            { l: 'Points de vigilance détectés', t: 'Pénalité mentionnée art. 4.3 · Délai chantier réduit en phase 2 · Attestation de mise en service exigée avant réception.' },
+            { l: 'Questions préparées pour le maître d’œuvre', t: '1) Confirmation de l’interface électricité/régulation ? 2) Limite de prestation calorifugeage en vide sanitaire ?' },
+            { l: 'Garde-fou rappelé', t: 'Chaque point renvoie à la page source du CCTP pour vérification rapide avant chiffrage.' }
+          ],
+          doneTxt: '✓ Synthèse & questions validées (simulation) — prêtes pour revue chiffrage.'
+        },
+        cr: {
+          onglet: 'Compte rendu chantier',
+          title: 'Compte rendu de chantier — Réunion hebdo #07',
+          steps: [
+            { k: '01 · Entrée', t: 'Notes rapides dictées', p: 'Mémo vocal transcrit par le conducteur : avancement, retard menuiserie, réserve couloir R+1.' },
+            { k: '02 · Structuration', t: 'Mise en forme standard', p: 'Séparation claire : faits réalisés, points bloquants, responsables et échéances datées.' },
+            { k: '03 · Relances prêtes', t: 'Brouillon lot retardataire', p: 'Email courtois préparé pour demander la confirmation de livraison de la menuiserie sous 48 h.' },
+            { k: '04 · Validation', t: 'Signature conducteur', p: 'Relecture finale en 1 minute avant diffusion aux entreprises et au maître d’ouvrage.' }
+          ],
+          preview: [
+            { l: 'Actions & échéances structurées', t: '• Lot Menuiserie : confirmer livraison bloc-portes R+2 (échéance : mercredi).\n• Lot Peinture : reprise réserve couloir R+1 (échéance : vendredi).' },
+            { l: 'Point de blocage signalé', t: 'Absence d’accès local technique mardi matin — risque de décalage mise en eau.' },
+            { l: 'Brouillon relance lot Menuiserie', t: '« Suite à la réunion #07, merci de confirmer par retour la date exacte de livraison des blocs-portes R+2. »' }
+          ],
+          doneTxt: '✓ Compte rendu validé (simulation) — prêt à diffuser aux lots concernés.'
+        }
+      },
+
+    quiz: [
+        {
+          q: 'Vos équipes utilisent-elles déjà l’IA (ChatGPT, Claude, Copilot…) pour gagner du temps ?',
+          p: 'roi',
+          opts: [
+            { t: 'Non, presque personne ou seulement par curiosité', v: 1 },
+            { t: 'Quelques salariés bricolent chacun dans leur coin', v: 2 },
+            { t: 'Oui, régulièrement, avec quelques cas partagés', v: 3 }
+          ]
+        },
+        {
+          q: 'Sur quels outils sont traités vos devis, CCTP ou comptes rendus aujourd’hui ?',
+          p: 'sec',
+          opts: [
+            { t: 'Parfois sur des comptes personnels gratuits', v: 0 },
+            { t: 'Je ne sais pas exactement ce que chacun utilise', v: 1 },
+            { t: 'Comptes professionnels dédiés ou pas encore d’IA', v: 3 }
+          ]
+        },
+        {
+          q: 'Avez-vous une consigne écrite claire (ce qui est autorisé / interdit avec l’IA) ?',
+          p: 'cad',
+          opts: [
+            { t: 'Non, aucune règle formalisée à ce jour', v: 0 },
+            { t: 'Des consignes orales ponctuelles', v: 1.5 },
+            { t: 'Oui, une charte écrite connue des équipes', v: 3 }
+          ]
+        },
+        {
+          q: 'Combien d’heures/semaine perd votre encadrement sur des tâches répétitives (CR, relances, tri PDF) ?',
+          p: 'roi',
+          opts: [
+            { t: 'Moins de 3 h par semaine au total', v: 1 },
+            { t: 'Entre 3 h et 15 h par semaine', v: 2 },
+            { t: 'Plus de 15 h par semaine', v: 3 }
+          ]
+        },
+        {
+          q: 'Vos collaborateurs ont-ils suivi une formation pratique sur leurs vrais dossiers (littératie IA) ?',
+          p: 'cad',
+          opts: [
+            { t: 'Non, jamais', v: 0 },
+            { t: 'Des démonstrations générales sans mise en pratique', v: 1.5 },
+            { t: 'Oui, formation métier documentée', v: 3 }
+          ]
+        }
+      ]
+  };
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const toastEl = $('#toast');
+  let toastTimer;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+  function copyText(txt, msgOk) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(txt).then(() => showToast(msgOk)).catch(() => fallbackCopy(txt, msgOk));
+    } else fallbackCopy(txt, msgOk);
+  }
+  function fallbackCopy(txt, msgOk) {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(msgOk); } catch (e) { showToast('Copie impossible automatiquement'); }
+    document.body.removeChild(ta);
+  }
+
+  /* MOBILE MENU */
+  const burger = $('#burger'), nav = $('#mainNav');
+  burger.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  $$('#mainNav a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* HEADER THEME ON SCROLL */
+  const header = $('#siteHeader');
+  const themed = $$('section[data-theme]');
+  function updateHeaderTheme() {
+    const y = 40;
+    let active = 'blue';
+    for (const sec of themed) {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= y && r.bottom > y) { active = sec.dataset.theme; break; }
+    }
+    header.className = 'hd theme-' + active;
+  }
+  window.addEventListener('scroll', updateHeaderTheme, { passive: true });
+  updateHeaderTheme();
+  let curDial = 0;
+  /* le label qui passe en bas du cadran s'afficherait tete en bas : on le bascule
+     sur un arc trace en sens inverse pour qu'il reste lisible a l'endroit. */
+  const DIAL_OFF = [12.5, 37.5, 62.5, 87.5];
+  function orientDialLabels() {
+    for (let i = 0; i < 4; i++) {
+      const tp = document.querySelector('#dt' + i + ' textPath');
+      if (!tp) continue;
+      const enBas = i === (curDial + 2) % 4;
+      tp.setAttribute('href', enBas ? '#dialArcRev' : '#dialArc');
+      tp.setAttribute('startOffset', (enBas ? 100 - DIAL_OFF[i] : DIAL_OFF[i]) + '%');
+    }
+  }
+  function setDial(i) {
+    curDial = (i + 4) % 4;
+    const d = SECTEUR.dial[curDial];
+    $('#dialRing').style.transform = `rotate(${-45 - curDial * 90}deg)`;
+    orientDialLabels();
+    $('#dialIcon').innerHTML = d.icon;
+    $('#dialTitle').textContent = d.title;
+    $('#dialDesc').textContent = d.desc;
+    const jump = $('#dialJump');
+    jump.textContent = d.cta; jump.href = d.href;
+    $$('.dial-pill').forEach((p, idx) => p.classList.toggle('on', idx === curDial));
+    [0,1,2,3].forEach(idx => $('#dt' + idx).classList.toggle('on', idx === curDial));
+  }
+  $$('.dial-pill').forEach(btn => btn.addEventListener('click', () => setDial(+btn.dataset.dial)));
+  $('#dialRing').addEventListener('click', () => setDial(curDial + 1));
+  setDial(0);
+
+  /* ROI SIMULATOR */
+  const DAYS_YR = 218;
+  const rUsers = $('#rUsers'), rCost = $('#rCost'), rMin = $('#rMin'), rInvest = $('#rInvest');
+  let capRate = 0.5;
+  const fmtEur = n => Math.round(n).toLocaleString('fr-FR') + ' €';
+  const fmtNum = (n, d = 1) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  function renderROI() {
+    const users = +rUsers.value;
+    const cost = +rCost.value;
+    const mins = +rMin.value;
+    const invest = +rInvest.value;
+
+    $('#vUsers').textContent = users + ' pers.';
+    $('#vCost').textContent = cost + ' €/h';
+    $('#vMin').textContent = mins + ' min';
+    $('#vInvest').textContent = fmtEur(invest);
+    $('#outCapLbl').textContent = Math.round(capRate * 100) + ' %';
+
+    const hoursYr = users * (mins / 60) * DAYS_YR;
+    const etp = hoursYr / (DAYS_YR * 7);
+    const brutYr = hoursYr * cost;
+    const prudYr = brutYr * capRate;
+    const monthlyPrud = prudYr / 12;
+    const paybackMo = monthlyPrud > 0 ? invest / monthlyPrud : Infinity;
+    const roiPct = invest > 0 ? ((prudYr - invest) / invest) * 100 : 0;
+    const breakevenMin = ((invest / capRate) / cost / users / DAYS_YR) * 60;
+
+    $('#outValYr').textContent = fmtEur(prudYr);
+    $('#outHours').textContent = Math.round(hoursYr).toLocaleString('fr-FR') + ' h';
+    $('#outEtp').textContent = '≈ ' + fmtNum(etp, 2) + ' ETP (base 218 j × 7 h)';
+    $('#outPayback').textContent = paybackMo > 36 ? '> 36 mois' : fmtNum(paybackMo, 1) + ' mois';
+    $('#outPaySub').textContent = 'sur ' + fmtEur(invest) + ' HT';
+    $('#outBreak').textContent = fmtNum(breakevenMin, 1) + ' min/j';
+    $('#outBrut').textContent = fmtEur(brutYr);
+
+    const badge = $('#outBadge');
+    badge.textContent = 'ROI an 1 : ' + (roiPct >= 0 ? '+' : '') + Math.round(roiPct) + ' %';
+    badge.classList.toggle('warn', roiPct < 0);
+
+    drawRoiChart(invest, monthlyPrud, paybackMo);
+    tracerTraits();
+  }
+
+  /* Les filets des resultats se redessinent quand les chiffres bougent.
+     Pendant qu'on fait glisser un curseur, renderROI() part a chaque pixel :
+     on attend donc 220 ms d'immobilite avant de relancer le trace, sinon
+     l'animation clignote au lieu de se voir. */
+  const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let traitTimer = null, traitsVisibles = false;
+  function tracerTraits(immediat) {
+    const lignes = $$('.kpi-rows li');
+    if (!lignes.length) return;
+    if (mouvementReduit) { lignes.forEach(l => l.classList.add('trace')); return; }
+    if (!traitsVisibles && !immediat) return;      // tant que le bloc n'est pas a l'ecran, rien a animer
+    clearTimeout(traitTimer);
+    const lancer = () => {
+      lignes.forEach(l => l.classList.remove('trace'));
+      requestAnimationFrame(() => lignes.forEach((l, i) => setTimeout(() => l.classList.add('trace'), i * 95)));
+    };
+    if (immediat) lancer(); else traitTimer = setTimeout(lancer, 220);
+  }
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entrees) => {
+      entrees.forEach(e => {
+        if (e.isIntersecting && !traitsVisibles) { traitsVisibles = true; tracerTraits(true); }
+      });
+    }, { threshold: 0.25 });
+    const cible = $('.roi-out');
+    if (cible) obs.observe(cible);
+  } else {
+    traitsVisibles = true; tracerTraits(true);
+  }
+
+  function drawRoiChart(invest, monthlyVal, pbMo) {
+    const svg = $('#roiChart');
+    const W = 540, H = 210, padL = 58, padR = 18, padT = 18, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const months = 18;
+    const maxVal = Math.max(invest * 1.25, monthlyVal * months * 1.12, 5000);
+    const x = m => padL + (m / months) * plotW;
+    const y = v => padT + plotH - (v / maxVal) * plotH;
+
+    let grid = '';
+    for (let i = 0; i <= 3; i++) {
+      const val = (maxVal / 3) * i;
+      const gy = y(val);
+      grid += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="rgba(250,246,234,.11)" stroke-width="1"/>`;
+      grid += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="rgba(250,246,234,.6)" font-size="11" font-family="Instrument Sans,sans-serif">${Math.round(val / 1000)} k€</text>`;
+    }
+    let xTicks = '';
+    [0, 3, 6, 9, 12, 15, 18].forEach(m => {
+      xTicks += `<text x="${x(m)}" y="${H - 12}" text-anchor="middle" fill="rgba(250,246,234,.6)" font-size="11" font-family="Instrument Sans,sans-serif">M${m}</text>`;
+    });
+
+    const endV = monthlyVal * months;
+    const areaPath = `M ${x(0)} ${y(0)} L ${x(months)} ${y(endV)} L ${x(months)} ${y(0)} Z`;
+    const linePath = `M ${x(0)} ${y(0)} L ${x(months)} ${y(endV)}`;
+    const invY = y(invest);
+
+    let pbMark = '';
+    if (pbMo > 0 && pbMo <= months) {
+      const px = x(pbMo);
+      pbMark = `
+        <line x1="${px}" y1="${invY}" x2="${px}" y2="${padT + plotH}" stroke="#7BF0C4" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="${px}" cy="${invY}" r="6" fill="#7BF0C4" stroke="#0B0D12" stroke-width="2"/>
+        <rect x="${Math.min(Math.max(px - 42, padL), W - padR - 84)}" y="${Math.max(invY - 30, 4)}" width="84" height="20" rx="10" fill="#7BF0C4"/>
+        <text x="${Math.min(Math.max(px, padL + 42), W - padR - 42)}" y="${Math.max(invY - 16, 18)}" text-anchor="middle" fill="#0B0D12" font-size="11" font-weight="700" font-family="Instrument Sans,sans-serif">Éq. ${fmtNum(pbMo,1)} m</text>
+      `;
+    }
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="roiGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2349FF" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#2349FF" stop-opacity=".02"/>
+        </linearGradient>
+      </defs>
+      ${grid}
+      ${xTicks}
+      <path d="${areaPath}" fill="url(#roiGrad)"/>
+      <line x1="${padL}" y1="${invY}" x2="${W - padR}" y2="${invY}" stroke="#FAF6EA" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="${linePath}" stroke="#2349FF" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      ${pbMark}
+    `;
+  }
+
+  [rUsers, rCost, rMin, rInvest].forEach(el => el.addEventListener('input', () => {
+    $$('#budgetPresets .chip').forEach(c => c.classList.toggle('on', +c.dataset.invest === +rInvest.value));
+    renderROI();
+  }));
+  $$('#budgetPresets .chip').forEach(btn => btn.addEventListener('click', () => {
+    rInvest.value = btn.dataset.invest;
+    $$('#budgetPresets .chip').forEach(c => c.classList.toggle('on', c === btn));
+    renderROI();
+  }));
+  $$('#capPresets .chip').forEach(btn => btn.addEventListener('click', () => {
+    capRate = +btn.dataset.cap;
+    $$('#capPresets .chip').forEach(c => c.classList.toggle('on', c === btn));
+    renderROI();
+  }));
+  renderROI();
+  function renderSec(mode) {
+    const isBad = mode === 'bad';
+    $('#btnBad').className = 'seg-btn' + (isBad ? ' on bad' : '');
+    $('#btnBad').setAttribute('aria-pressed', String(isBad));
+    $('#btnGood').className = 'seg-btn' + (!isBad ? ' on good' : '');
+    $('#btnGood').setAttribute('aria-pressed', String(!isBad));
+    const st = $('#secStatus');
+    st.className = 'status-chip ' + mode;
+    st.textContent = SECTEUR.securite[mode].chip;
+    $('#secFlow').innerHTML = SECTEUR.securite[mode].nodes.map(n => `
+      <article class="sec-node ${mode}">
+        <div class="step-top">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${n.ic}"/></svg></div>
+          <span class="num">${n.num}</span>
+        </div>
+        <h3>${n.title}</h3>
+        <p>${n.text}</p>
+        <span class="pill-st">${n.pill}</span>
+      </article>
+    `).join('');
+  }
+  $('#btnBad').addEventListener('click', () => renderSec('bad'));
+  $('#btnGood').addEventListener('click', () => renderSec('good'));
+  renderSec('bad');
+  const mTabs = $('#metierTabs');
+  mTabs.innerHTML = SECTEUR.matrice.map((m, i) => `<button type="button" role="tab" class="tab${i===0?' on':''}" data-m="${i}" aria-selected="${i===0}">${m.name}</button>`).join('');
+  function renderMatrix(idx) {
+    const m = SECTEUR.matrice[idx];
+    $$('.tab', mTabs).forEach((t, i) => { t.classList.toggle('on', i === idx); t.setAttribute('aria-selected', String(i === idx)); });
+    $('#ragGrid').innerHTML = `
+      <div class="rag-card g"><span class="rag-head"><i class="rag-dot"></i>VERT · Autonomie</span><h3>Sans donnée sensible</h3><ul>${m.g.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="rag-card o"><span class="rag-head"><i class="rag-dot"></i>ORANGE · Encadré</span><h3>Outil pro + relecture humaine</h3><ul>${m.o.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="rag-card r"><span class="rag-head"><i class="rag-dot"></i>ROUGE · Interdit</span><h3>Jamais sans validation dédiée</h3><ul>${m.r.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    `;
+  }
+  $$('.tab', mTabs).forEach(btn => btn.addEventListener('click', () => renderMatrix(+btn.dataset.m)));
+  renderMatrix(0);
+
+  /* MODAL MEMO */
+  const modal = $('#memoModal');
+  $('#openMemo').addEventListener('click', () => modal.classList.add('open'));
+  $('#closeMemo').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+  $('#copyMemo').addEventListener('click', () => copyText(
+    "CHARTE IA BTP (1 PAGE) — VERT (autonomie) : tâches sans donnée sensible (mails, normes publiques, trames vierges). ORANGE (encadré + relecture) : CCTP/devis anonymisés, brouillons CR chantier, comparaison fournisseurs sans données perso. ROUGE (interdit hors outil validé) : paie, santé, pièces bancaires, prix de revient nets sur compte gratuit, envoi sans relecture humaine.",
+    'Texte de la charte copié !'
+  ));
+  /* Les onglets de scenarios viennent de l'objet, comme les onglets metier :
+     changer de verticale ne demande donc pas de retoucher le HTML ici. */
+  const clesScenarios = Object.keys(SECTEUR.scenarios);
+  $('#scnTabs').innerHTML = clesScenarios.map((k, i) =>
+    `<button type="button" class="scn-tab${i === 0 ? ' on' : ''}" data-scn="${k}">${i + 1}. ${SECTEUR.scenarios[k].onglet}</button>`
+  ).join('');
+  let curScn = clesScenarios[0], agentTimer = null;
+  function renderScenario(key, stepState = -1, validated = false) {
+    curScn = key;
+    const s = SECTEUR.scenarios[key];
+    $$('.scn-tab').forEach(b => b.classList.toggle('on', b.dataset.scn === key));
+    $('#pvTitle').textContent = s.title;
+    $('#agentSteps').innerHTML = s.steps.map((st, idx) => {
+      const cls = stepState === idx ? 'active' : (stepState > idx ? 'done' : '');
+      const status = stepState > idx ? '<b>✓ OK</b>' : (stepState === idx ? '<b>En cours…</b>' : '');
+      return `<div class="a-step ${cls}"><div class="st-num"><span>${st.k}</span>${status}</div><h3>${st.t}</h3><p>${st.p}</p></div>`;
+    }).join('');
+    $('#pvBody').innerHTML = s.preview.map(r => `<div class="pv-row"><small>${r.l}</small>${r.t.replace(/\n/g,'<br>')}</div>`).join('');
+    const pvStatus = $('#pvStatus'), valBtn = $('#validateBtn');
+    if (validated) {
+      pvStatus.innerHTML = `<span class="pv-validated">${s.doneTxt}</span>`;
+      valBtn.textContent = 'Validé ✓';
+      valBtn.disabled = true;
+    } else {
+      pvStatus.textContent = stepState >= 3 ? 'Prêt : votre validation est requise.' : 'En attente de validation dirigeant';
+      valBtn.textContent = '✓ Valider avant envoi';
+      valBtn.disabled = false;
+    }
+  }
+  function runAgentAnim() {
+    clearInterval(agentTimer);
+    let i = 0;
+    renderScenario(curScn, 0, false);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { renderScenario(curScn, 4, false); return; }
+    agentTimer = setInterval(() => {
+      i++;
+      if (i <= 4) renderScenario(curScn, i, false);
+      else { clearInterval(agentTimer); }
+    }, 620);
+  }
+  $$('.scn-tab').forEach(btn => btn.addEventListener('click', () => {
+    clearInterval(agentTimer);
+    renderScenario(btn.dataset.scn, -1, false);
+  }));
+  $('#runAgent').addEventListener('click', runAgentAnim);
+  $('#validateBtn').addEventListener('click', () => {
+    clearInterval(agentTimer);
+    renderScenario(curScn, 4, true);
+    showToast('Validation simulée enregistrée (aucun envoi réel)');
+  });
+  renderScenario(curScn, 4, false);   /* la cle du premier scenario vient de l'objet, plus du code */
+  let qIdx = 0;
+  const answers = new Array(SECTEUR.quiz.length).fill(null);
+
+  function updateQuizSide() {
+    const answered = answers.filter(a => a !== null).length;
+    const tot = answers.reduce((s, a) => s + (a ?? 0), 0);
+    const maxTot = 15;
+    const roiSum = (answers[0] ?? 0) + (answers[3] ?? 0);
+    const secSum = (answers[1] ?? 0);
+    const cadSum = (answers[2] ?? 0) + (answers[4] ?? 0);
+    const pctR = Math.round((roiSum / 6) * 100);
+    const pctS = Math.round((secSum / 3) * 100);
+    const pctC = Math.round((cadSum / 6) * 100);
+
+    $('#pRoi').textContent = pctR + ' %'; $('#bRoi').style.width = pctR + '%';
+    $('#pSec').textContent = pctS + ' %'; $('#bSec').style.width = pctS + '%';
+    $('#pCad').textContent = pctC + ' %'; $('#bCad').style.width = pctC + '%';
+
+    if (answered === 0) {
+      $('#qScore').textContent = '—';
+      $('#qLevel').textContent = 'Répondez aux 5 questions';
+      $('#qSub').textContent = 'Score de préparation /100 calculé en local';
+      $('#qReco').innerHTML = '<b>Votre recommandation s’affichera ici</b>Répondez honnêtement : l’objectif est d’identifier la première étape la plus rentable et la plus sûre.';
+      $('#copyDiag').disabled = true;
+      return;
+    }
+    const score = Math.round((tot / maxTot) * 100);
+    $('#qScore').textContent = score;
+    $('#qSub').textContent = answered < 5 ? `Score provisoire (${answered}/5 réponses)` : 'Score final /100 (100 % local)';
+    $('#copyDiag').disabled = answered < 5;
+
+    if (pctS <= 34) {
+      $('#qLevel').textContent = 'Priorité : Sécuriser les usages';
+      $('#qReco').innerHTML = '<b>1ʳᵉ étape recommandée : Cadre &amp; diagnostic express</b>Vous avez probablement déjà des usages dispersés sans filet. Commencez par sécuriser les comptes (DPA) et poser la charte Vert / Orange / Rouge avant d’automatiser.';
+    } else if (pctC < 50) {
+      $('#qLevel').textContent = 'Priorité : Former & encadrer';
+      $('#qReco').innerHTML = '<b>1ʳᵉ étape recommandée : Diagnostic + formation métier BTP</b>La base sécurité est en place ou neutre : une session pratique sur vos devis, CCTP et CR de chantier débloquera vite des gains tout en documentant la littératie IA (article 4).';
+    } else {
+      $('#qLevel').textContent = 'Prêt à passer à l’échelle';
+      $('#qReco').innerHTML = '<b>1ʳᵉ étape recommandée : Pilote d’automatisation rentable</b>Vos bases sont saines. Branchez 1 ou 2 agents ciblés (tri devis, CR chantier) avec validation humaine et mesure avant/après sur 30 jours.';
+    }
+  }
+
+  function renderQuiz() {
+    const item = SECTEUR.quiz[qIdx];
+    $('#qProg').style.width = ((qIdx + 1) / SECTEUR.quiz.length * 100) + '%';
+    $('#qStepLbl').textContent = `Question ${qIdx + 1} sur ${SECTEUR.quiz.length}`;
+    $('#qTitle').textContent = item.q;
+    $('#qPrev').disabled = qIdx === 0;
+    $('#qOpts').innerHTML = item.opts.map((o, i) => `
+      <button type="button" class="q-opt${answers[qIdx] === o.v ? ' selected' : ''}" data-oi="${i}">
+        <span>${o.t}</span><span aria-hidden="true">→</span>
+      </button>
+    `).join('');
+    $$('.q-opt').forEach(btn => btn.addEventListener('click', () => {
+      answers[qIdx] = item.opts[+btn.dataset.oi].v;
+      updateQuizSide();
+      if (qIdx < SECTEUR.quiz.length - 1) { qIdx++; renderQuiz(); }
+      else renderQuiz();
+    }));
+    updateQuizSide();
+  }
+  $('#qPrev').addEventListener('click', () => { if (qIdx > 0) { qIdx--; renderQuiz(); } });
+  $('#qReset').addEventListener('click', () => { qIdx = 0; answers.fill(null); renderQuiz(); });
+  $('#copyDiag').addEventListener('click', () => {
+    const txt = `Bilan auto-diagnostic IA BTP (AXEM IA) : Score ${$('#qScore').textContent}/100 — ${$('#qLevel').textContent}. Potentiel temps : ${$('#pRoi').textContent}, Sécurité : ${$('#pSec').textContent}, Cadre & littératie : ${$('#pCad').textContent}.`;
+    copyText(txt, 'Bilan copié dans le presse-papiers !');
+  });
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
