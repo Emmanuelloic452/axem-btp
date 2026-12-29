@@ -30,3 +30,8 @@ jobs:
             echo "$fichier"
             node --no-experimental-detect-module --check "$fichier"
           done
+
+      # La syntaxe ne suffit pas : un fichier valide auquel il manque un champ
+      # casse la page en silence. C'est arrivé une fois, avec « doneTxt ».
+      - name: Vérifier la forme des fichiers de secteurs/
+        run: node verification_secteurs.js index.html secteurs
