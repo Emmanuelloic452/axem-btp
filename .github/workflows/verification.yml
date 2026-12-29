@@ -1,0 +1,32 @@
+name: Vérification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Vérifier les chiffres de index.html
+        run: python verification_chiffres.py index.html
+
+      # Node est déjà installé sur les machines Ubuntu de GitHub.
+      # Une boucle, car node --check ne lit que le premier fichier qu'on lui passe.
+      # Sans l'option --no-experimental-detect-module, un fichier contenant
+      # « export » ou « import » serait accepté même avec une erreur de syntaxe.
+      - name: Vérifier la syntaxe des fichiers de secteurs/
+        run: |
+          for fichier in secteurs/*.js; do
+            echo "$fichier"
+            node --no-experimental-detect-module --check "$fichier"
+          done
