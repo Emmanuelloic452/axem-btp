@@ -114,7 +114,7 @@ const SECTEUR = {
         { l: 'Point à vérifier', t: 'Le taux lu (20 %) ne correspond pas au taux habituel de ce fournisseur (10 %). À confirmer avant passage.' },
         { l: 'Imputation proposée', t: '« Compte 6068 — autres matières et fournitures, par cohérence avec les 11 écritures précédentes de ce fournisseur. Proposition à valider. »' }
       ],
-      doneTxt: '✓ Imputation validée (simulation) — écriture prête à passer, pièce rattachée au dossier.'
+      doneTxt: '✓ Imputation validée (simulation), écriture prête à passer, pièce rattachée au dossier.'
     },
     question: {
       onglet: 'Question client',
@@ -130,7 +130,7 @@ const SECTEUR = {
         { l: 'Sources citées', t: 'Références publiques rattachées à chaque affirmation, pour que le relecteur contrôle en une minute.' },
         { l: 'Brouillon préparé', t: '« Bonjour, c’est normal : en acquisition intracommunautaire, la TVA est autoliquidée par vos soins. Concrètement, nous la déclarons à la fois en TVA collectée et en TVA déductible, l’opération est donc neutre pour votre trésorerie. Merci de nous transmettre… »' }
       ],
-      doneTxt: '✓ Réponse validée (simulation) — relue par un inscrit, prête à partir au client.'
+      doneTxt: '✓ Réponse validée (simulation), relue par un inscrit, prête à partir au client.'
     },
     bilan: {
       onglet: 'Rendez-vous bilan',
@@ -146,7 +146,7 @@ const SECTEUR = {
         { l: 'À éclaircir avec le dirigeant', t: 'Origine de la dégradation du délai client, embauches de mars, et hausse du poste sous-traitance.' },
         { l: 'Note préparée', t: '« Trois sujets à aborder en priorité. Le délai de règlement client s’allonge de deux semaines et pèse sur la trésorerie malgré un chiffre d’affaires stable… »' }
       ],
-      doneTxt: '✓ Note validée (simulation) — prête pour l’entretien, à compléter par l’associé.'
+      doneTxt: '✓ Note validée (simulation), prête pour l’entretien, à compléter par l’associé.'
     }
   },
 
