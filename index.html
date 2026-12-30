@@ -844,7 +844,7 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
       <div class="sec-head">
         <span class="eyebrow"><span class="t3" aria-hidden="true"><i></i><i></i><i></i></span>Transparence méthode · Épreuve Chef de projet IA</span>
         <h2 class="display">Comment j’ai construit ce site, <em>étape par étape.</em></h2>
-        <p>Outil utilisé, consigne donnée à l’IA, ce qui a réellement raté et la correction apportée, sans embellir le parcours. La dernière étape est un script qui contrôle les chiffres de cette page ; il est livré avec elle.</p>
+        <p>Outil utilisé, consigne donnée à l’IA, ce qui a réellement raté et la correction apportée, sans embellir le parcours. La dernière étape est la seule où je n’ai utilisé aucune IA, et c’est celle qui a décidé du secteur.</p>
       </div>
 
       <div class="log-list">
@@ -925,6 +925,26 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
             <div class="log-cell"><small>Consigne (prompt) clé</small>« Sors tout ce qui est propre au BTP du code et regroupe-le dans un seul objet. La mécanique ne doit plus connaître le secteur. »</div>
             <div class="log-cell fail"><small>Ce qui a raté</small>Deux restes de BTP codés en dur dans la mécanique : les libellés des onglets de scénarios, écrits dans le HTML, et la clé <code>'devis'</code> appelée en dur au premier affichage de l’agent. Tant qu’ils étaient là, « il suffit de remplacer l’objet » était à moitié faux.</div>
             <div class="log-cell fix"><small>Correction</small>Tout le contenu sectoriel vit dans un objet <code>SECTEUR</code> en tête de fichier. Pour le prouver, j’ai écrit une seconde verticale complète pour les cabinets d’expertise comptable, et je l’ai substituée : les cinq pôles, les trois scénarios, la bascule sécurité et le questionnaire changent, sans toucher une ligne de mécanique. Restent les titres de sections, la FAQ et la charte, encore dans le HTML : une heure de travail, pas une réécriture. Ce n’est pas une page BTP, c’est la première verticale.</div>
+          </div>
+        </details>
+
+        <details class="log-item">
+          <summary><span class="log-num">09</span><span>Un garde-fou qui me prend en défaut dès son premier passage</span></summary>
+          <div class="log-grid">
+            <div class="log-cell"><small>Outil</small>GitHub Actions, le 29 décembre à 2 h 50. Le workflow lance le vérificateur de chiffres, puis contrôle les fichiers de <code>secteurs/</code>.</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>« <code>node --check</code> ne voit que la syntaxe. Écris un contrôle qui compare la forme de chaque verticale à celle de référence, et qui fait échouer le build si un champ manque. »</div>
+            <div class="log-cell fail"><small>Ce qui a raté</small>Premier passage : rouge en 20 secondes. Et il avait raison. Il manquait le champ <code>doneTxt</code> aux trois scénarios du secteur cabinets comptables ; sans lui, cliquer sur « Valider avant envoi » affichait « undefined ». <code>node --check</code> n’avait rien signalé, le fichier était syntaxiquement parfait.</div>
+            <div class="log-cell fix"><small>Correction</small>Champs ajoutés, passage suivant vert en 11 secondes. Les deux exécutions sont publiques sur le dépôt, le rouge comme le vert. Je n’ai pas supprimé le rouge : c’est lui qui prouve que le contrôle sert à quelque chose.</div>
+          </div>
+        </details>
+
+        <details class="log-item">
+          <summary><span class="log-num">10</span><span>Appeler quelqu’un qui travaille vraiment sur un chantier</span></summary>
+          <div class="log-grid">
+            <div class="log-cell"><small>Outil</small>Un téléphone. C’est la seule étape de ce projet où je n’ai utilisé aucune IA.</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>La question posée à mon frère, ingénieur travaux publics chez Colas : « Explique-moi comment ça se passe chez vous, concrètement. Pas ce qui devrait se passer. »</div>
+            <div class="log-cell fail"><small>Ce qui a raté</small>J’avais choisi le BTP sur dossier, sans y avoir jamais mis les pieds. Et lui travaille en travaux publics, sur de la voirie, alors que cette page parle bâtiment : deux univers différents sous le même sigle. Je m’en suis aperçu en l’écoutant, pas en l’écrivant.</div>
+            <div class="log-cell fix"><small>Correction</small>Ce qu’il décrit tient en une image. Entre la centrale d’enrobés, la noria de camions, le finisseur et le bureau, tout passe encore par des coups de fil et des saisies après coup ; les heures, les bons de livraison et les attachements sont consolidés le soir. Un chantier tourne en boucle ouverte. En usine, un écart se corrige dans la minute ; là, on ne pilote pas, on reconstitue dans le rétroviseur. Je viens de l’automatisation industrielle, et c’est ce temps mort entre le terrain et la donnée qui m’a décidé. J’ai gardé le bâtiment comme cible parce que c’est là qu’est le tissu de PME, 440 000 entreprises contre 8 000 en travaux publics. Et je n’ai pas encore sa réponse sur ce qui lui mange réellement sa semaine : je la lui redemande en janvier.</div>
           </div>
         </details>
       </div>
