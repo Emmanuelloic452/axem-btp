@@ -403,6 +403,10 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
 
 .log-cell code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:rgba(250,246,234,.12);padding:2px 6px;border-radius:5px}
 
+.kpi-verif{margin-top:16px;font-size:13.5px;line-height:1.45;opacity:.68}
+.kpi-verif a{color:var(--pale);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.kpi-verif a:hover{opacity:.85}
+
 /* FOOTER */
 .ft{background:var(--ink);color:var(--cream);padding:clamp(48px,6vw,76px) 0 36px}
 .ft-top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;padding-bottom:32px;border-bottom:1px solid rgba(250,246,234,.18)}
@@ -658,6 +662,8 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
             </li>
           </ul>
 
+          <p class="kpi-verif">Ces six chiffres sont recalculés par un script à chaque modification du site. <a href="https://github.com/Emmanuelloic452/axem-btp/actions/workflows/verification.yml" target="_blank" rel="noopener">Voir le contrôle</a></p>
+
           <div class="chart-card">
             <div class="chart-head">
               <strong>Trajectoire cumulée (mois 0 → 18)</strong>
@@ -891,10 +897,10 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
         <details class="log-item">
           <summary><span class="log-num">05</span><span>Tests de rendu, lisibilité et mise en ligne en lien direct</span></summary>
           <div class="log-grid">
-            <div class="log-cell"><small>Outil</small>Validation structurelle automatisée (balises, ancres, JS) + vérification sur ordinateur &amp; téléphone en navigation privée.</div>
-            <div class="log-cell"><small>Consigne (prompt) clé</small>« Vérifie que chaque curseur, onglet, modale imprimable et lien fonctionne sans erreur et sans aucune fenêtre de connexion. »</div>
-            <div class="log-cell fail"><small>Ce qui a raté</small>Attention à l’envoi d’une démo HTML brute par email : les recruteurs devraient la télécharger au lieu de cliquer.</div>
-            <div class="log-cell fix"><small>Correction</small>Déploiement statique HTTPS sans compte (type Netlify Drop / GitHub Pages) pour offrir un lien cliquable immédiat.</div>
+            <div class="log-cell"><small>Outil</small>Chromium sans interface, pour ouvrir la page en 1440, 768 et 390 px avec la console ouverte. Puis GitHub Pages pour la mise en ligne.</div>
+            <div class="log-cell"><small>Consigne (prompt) clé</small>« Ouvre la page à trois largeurs, clique sur tout ce qui est cliquable, et signale la moindre erreur de console ou le moindre débordement horizontal. »</div>
+            <div class="log-cell fail"><small>Ce qui a raté</small>Mon premier réflexe était de joindre le fichier HTML à l’email, ce qui oblige le lecteur à télécharger avant d’ouvrir. Et cette étape a décrit le déploiement au passé pendant plusieurs jours avant qu’il soit réellement fait.</div>
+            <div class="log-cell fix"><small>Correction</small>Dépôt public et GitHub Pages : un lien qui s’ouvre sans compte, <code>emmanuelloic452.github.io/axem-btp</code>. Plus une balise <code>noindex</code>, pour qu’une démonstration à leurs couleurs ne puisse jamais être confondue avec leur vrai site.</div>
           </div>
         </details>
 
@@ -983,7 +989,7 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
     </div>
     <div class="ft-bot">
       <span>Démonstration interactive réalisée pour l’épreuve alternance Chef de projet IA · Spécial dirigeants BTP.</span>
-      <span>100 % local dans le navigateur · Simulations indicatives non contractuelles · Illustrations vectorielles originales.</span>
+      <span>100 % local dans le navigateur · Simulations indicatives non contractuelles · Aucune image sur cette page : tout ce qui est dessiné ici est du SVG écrit à la main, et le logo est composé en Fraunces.</span>
     </div>
   </div>
 </footer>
